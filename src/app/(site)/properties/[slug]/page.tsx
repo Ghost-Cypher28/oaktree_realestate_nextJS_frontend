@@ -25,7 +25,7 @@ import { ProseContent } from '@/components/shared/prose-content'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { StarRating } from '@/components/shared/star-rating'
 import { FeatureIcon } from '@/lib/icons'
-import { serverGet } from '@/lib/api'
+import { mediaUrl, serverGet } from '@/lib/api'
 import { formatNumber, formatPrice, periodLabel, typeLabel } from '@/lib/format'
 import type { PropertyCard as PropertyCardType, PropertyDetail } from '@/lib/types'
 
@@ -60,7 +60,7 @@ export default async function PropertyDetailPage({ params }: Props) {
   const specs = [
     { icon: BedDouble, label: 'Bedrooms', value: property.bedrooms ? `${property.bedrooms} beds` : '—' },
     { icon: Bath, label: 'Bathrooms', value: property.bathrooms ? `${property.bathrooms} baths` : '—' },
-    { icon: Ruler, label: 'Living area', value: property.square ? `${formatNumber(property.square)} sqft` : '—' },
+    { icon: Ruler, label: 'Living area', value: property.square ? `${formatNumber(property.square)} ${property.unit || 'sq ft'}` : '—' },
     { icon: Layers3, label: 'Floors', value: property.floors ? `${property.floors}` : '—' },
     { icon: CalendarDays, label: 'Year built', value: property.yearBuilt ? `${property.yearBuilt}` : '—' },
     { icon: Building2, label: 'Property type', value: property.category?.name || property.type?.name || 'Home' }
@@ -70,10 +70,10 @@ export default async function PropertyDetailPage({ params }: Props) {
 
   return (
     <>
-      <div className='relative isolate overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#0b142e] via-[#13214b] to-[#1b2f66] pt-10 pb-28 text-white sm:pb-32'>
+      <div className='relative isolate overflow-hidden border-b border-white/10 bg-gradient-to-br from-[#061d13] via-[#0c3322] to-[#155238] pt-10 pb-28 text-white sm:pb-32'>
         {property.images?.[0] ? (
           <Image
-            src={property.images[0]}
+            src={mediaUrl(property.images[0]) ?? property.images[0]}
             alt=''
             fill
             priority
@@ -81,7 +81,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             className='-z-10 object-cover opacity-25'
           />
         ) : null}
-        <div className='absolute inset-0 -z-10 bg-gradient-to-t from-[#0b142e]/95 via-[#0b142e]/70 to-[#0b142e]/80' />
+        <div className='absolute inset-0 -z-10 bg-gradient-to-t from-[#061d13]/95 via-[#061d13]/70 to-[#061d13]/80' />
         <div className='mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8'>
           <nav aria-label='Breadcrumb' className='flex flex-wrap items-center gap-1.5 text-xs text-slate-300'>
             <Link href='/' className='transition hover:text-white'>
@@ -136,7 +136,7 @@ export default async function PropertyDetailPage({ params }: Props) {
 
           <div className='mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-slate-200/90'>
             <span className='inline-flex items-center gap-1.5'>
-              <MapPin className='size-4 text-[#8aa8ff]' />
+              <MapPin className='size-4 text-[#8fe0b8]' />
               {location}
             </span>
             <StarRating value={property.rating} count={property.reviewCount} showValue />
@@ -168,7 +168,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                     Asking price
                   </p>
                   <p className='font-heading mt-1 text-3xl font-bold tracking-tight sm:text-4xl'>
-                    {formatPrice(property.price, property.period)}
+                    {formatPrice(property.price, property.period, property.currency)}
                   </p>
                   {property.period ? <p className='mt-1 text-xs text-muted-foreground'>Rent {periodLabel(property.period)}</p> : null}
                 </div>

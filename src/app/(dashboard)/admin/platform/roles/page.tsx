@@ -26,7 +26,7 @@ const ROLE_CARDS = [
     icon: UserCog,
     tone: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
     accent: 'from-sky-500/12',
-    description: 'Real-estate professional who publishes and maintains their own listings and handles buyer inquiries.'
+    description: 'OakTree in-house real-estate specialist who manages listings and handles client inquiries.'
   },
   {
     role: 'USER',
@@ -34,7 +34,7 @@ const ROLE_CARDS = [
     icon: Users,
     tone: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
     accent: 'from-amber-500/12',
-    description: 'Registered visitor. Can browse listings, post their own properties, leave reviews and contact agents.'
+    description: 'OakTree client who saves homes, manages their account and contacts the in-house team.'
   }
 ] as const
 
@@ -46,18 +46,18 @@ const PERMISSIONS: { feature: string; description: string; roles: Record<string,
   },
   {
     feature: 'Post & manage own listings',
-    description: 'Create, edit and delete properties they own using their listing credits.',
-    roles: { ADMIN: true, AGENT: true, USER: true }
+    description: 'Create, edit and delete property listings managed by OakTree’s in-house team.',
+    roles: { ADMIN: true, AGENT: true, USER: false }
   },
   {
     feature: 'Buy listing packages',
-    description: 'Add credits to their account from the available packages.',
-    roles: { ADMIN: true, AGENT: true, USER: true }
+    description: 'Internal listing teams can add credits to their account from the available packages.',
+    roles: { ADMIN: true, AGENT: true, USER: false }
   },
   {
     feature: 'Upload listing images',
     description: 'Upload files through the authenticated media API and attach them to a listing.',
-    roles: { ADMIN: true, AGENT: true, USER: true }
+    roles: { ADMIN: true, AGENT: true, USER: false }
   },
   {
     feature: 'Moderate all listings',

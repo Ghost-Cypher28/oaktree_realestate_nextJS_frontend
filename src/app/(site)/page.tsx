@@ -13,26 +13,24 @@ import {
 
 import { HeroSearch } from '@/components/home/hero-search'
 import { TestimonialsShowcase } from '@/components/home/testimonials-showcase'
-import { AgentCard } from '@/components/shared/agent-card'
 import { PostCard } from '@/components/shared/post-card'
-import { PricingCard } from '@/components/shared/pricing-card'
 import { PropertyCard } from '@/components/shared/property-card'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { CategoryIcon, StepIcon } from '@/lib/icons'
 import { Button } from '@/components/ui/button'
-import { serverGet } from '@/lib/api'
+import { mediaUrl, serverGet } from '@/lib/api'
 import { formatCompact, formatNumber } from '@/lib/format'
 import { FALLBACK_SETTINGS } from '@/lib/site-config'
-import type { City, HomeData, SiteSettings } from '@/lib/types'
-import { cn } from '@/lib/utils'
+import type { City, DevelopmentPage, HomeData, SiteSettings } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
 export default async function HomePage() {
-  const [home, cities, settings] = await Promise.all([
+  const [home, cities, settings, developmentPages] = await Promise.all([
     serverGet<HomeData>('/api/home'),
     serverGet<City[]>('/api/locations/cities'),
-    serverGet<SiteSettings>('/api/site-settings')
+    serverGet<SiteSettings>('/api/site-settings'),
+    serverGet<DevelopmentPage[]>('/api/pages/menu/development')
   ])
 
   if (!home) {
@@ -66,8 +64,8 @@ export default async function HomePage() {
     {
       icon: Users,
       value: formatNumber(home.stats.totalAgents),
-      label: 'Expert agents',
-      hint: 'Local specialists ready to help'
+      label: 'In-house agents',
+      hint: 'Dedicated OakTree specialists ready to help'
     },
     {
       icon: MapPin,
@@ -83,30 +81,30 @@ export default async function HomePage() {
       <section className='relative isolate overflow-hidden'>
         <div className='absolute inset-0 -z-10'>
           <Image
-            src={home.hero.image || s.heroImage}
+            src={mediaUrl(home.hero.image || s.heroImage) ?? s.heroImage}
             alt='OakTree Estates featured home'
             fill
             priority
             sizes='100vw'
             className='object-cover'
           />
-          <div className='absolute inset-0 bg-gradient-to-r from-[#080f24]/94 via-[#0d1736]/82 to-[#0d1736]/40' />
-          <div className='absolute inset-0 bg-gradient-to-t from-[#080f24]/80 via-transparent to-[#080f24]/45' />
+          <div className='absolute inset-0 bg-gradient-to-r from-[#04180f]/94 via-[#0a2b1c]/82 to-[#0a2b1c]/40' />
+          <div className='absolute inset-0 bg-gradient-to-t from-[#04180f]/80 via-transparent to-[#04180f]/45' />
           <div className='animate-glow absolute -top-24 -left-24 size-[28rem] rounded-full bg-primary/35 blur-3xl' />
-          <div className='animate-glow absolute top-1/3 right-[8%] size-72 rounded-full bg-[#3aa0ff]/20 blur-3xl [animation-delay:1.5s]' />
+          <div className='animate-glow absolute top-1/3 right-[8%] size-72 rounded-full bg-[#3fd68f]/20 blur-3xl [animation-delay:1.5s]' />
         </div>
 
-        <div className='mx-auto max-w-7xl px-4 pt-14 pb-32 sm:px-6 sm:pt-20 lg:px-8 lg:pt-24 lg:pb-40'>
+        <div className='mx-auto max-w-7xl px-4 pt-32 pb-32 sm:px-6 sm:pt-36 lg:px-8 lg:pt-40 lg:pb-40'>
           <div className='grid items-center gap-10 lg:grid-cols-12'>
             <div className='text-white lg:col-span-8'>
-              <span className='glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-[#c7d6ff] uppercase'>
-                <span className='size-1.5 rounded-full bg-[#8aa8ff] shadow-[0_0_10px_2px] shadow-[#8aa8ff]/60' />
+              <span className='glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-[#c9f5dc] uppercase'>
+                <span className='size-1.5 rounded-full bg-[#8fe0b8] shadow-[0_0_10px_2px] shadow-[#8fe0b8]/60' />
                 {home.hero.eyebrow}
               </span>
 
               <h1 className='font-heading mt-5 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl lg:text-[4.1rem]'>
                 {leadWords}{' '}
-                <span className='bg-gradient-to-r from-[#a9bcff] via-[#c1d3ff] to-[#7fe3ff] bg-clip-text text-transparent'>
+                <span className='bg-gradient-to-r from-[#a9e7c2] via-[#c9f7dc] to-[#7fe3d0] bg-clip-text text-transparent'>
                   {lastWord}
                 </span>
               </h1>
@@ -118,7 +116,7 @@ export default async function HomePage() {
               <ul className='mt-7 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-slate-200/90'>
                 {home.hero.highlights.map((highlight) => (
                   <li key={highlight} className='inline-flex items-center gap-2'>
-                    <CheckCircle2 className='size-4 text-[#8ef0c0]' />
+                    <CheckCircle2 className='size-4 text-[#9df5c9]' />
                     {highlight}
                   </li>
                 ))}
@@ -134,7 +132,7 @@ export default async function HomePage() {
                   >
                     <div className='relative aspect-[4/3] overflow-hidden rounded-2xl'>
                       <Image
-                        src={featuredPreview.image || '/images/hero/hero-02.jpg'}
+                        src={mediaUrl(featuredPreview.image) ?? '/images/hero/hero-02.jpg'}
                         alt={featuredPreview.name}
                         fill
                         sizes='288px'
@@ -147,7 +145,7 @@ export default async function HomePage() {
                     <div className='px-2 pt-3.5 pb-2'>
                       <p className='font-heading truncate text-base font-semibold'>{featuredPreview.name}</p>
                       <p className='mt-0.5 flex items-center gap-1 text-xs text-slate-300'>
-                        <MapPin className='size-3.5 text-[#8aa8ff]' />
+                        <MapPin className='size-3.5 text-[#8fe0b8]' />
                         {[featuredPreview.cityName, featuredPreview.stateAbbreviation].filter(Boolean).join(', ')}
                       </p>
                       <div className='mt-3 flex items-center justify-between'>
@@ -166,7 +164,7 @@ export default async function HomePage() {
                       <div className='flex items-center gap-3'>
                         <div className='relative size-14 shrink-0 overflow-hidden rounded-xl'>
                           <Image
-                            src={secondaryPreview.image || '/images/hero/hero-03.jpg'}
+                            src={mediaUrl(secondaryPreview.image) ?? '/images/hero/hero-03.jpg'}
                             alt={secondaryPreview.name}
                             fill
                             sizes='56px'
@@ -174,7 +172,7 @@ export default async function HomePage() {
                           />
                         </div>
                         <div className='min-w-0'>
-                          <p className='text-[0.66rem] font-bold tracking-wider text-[#8aa8ff] uppercase'>Just listed</p>
+                          <p className='text-[0.66rem] font-bold tracking-wider text-[#8fe0b8] uppercase'>Just listed</p>
                           <p className='truncate text-sm font-semibold'>{secondaryPreview.name}</p>
                           <p className='text-xs text-slate-300'>${formatNumber(secondaryPreview.price)}/mo</p>
                         </div>
@@ -339,7 +337,7 @@ export default async function HomePage() {
                 <span className='font-heading pointer-events-none absolute -top-3 right-4 text-7xl font-bold text-primary/8 dark:text-white/5'>
                   {step.number}
                 </span>
-                <div className='relative flex size-13 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#4f7cf7] text-white shadow-lg shadow-primary/30'>
+                <div className='relative flex size-13 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[#3fd68f] text-white shadow-lg shadow-primary/30'>
                   <StepIcon name={step.icon} className='size-6' />
                 </div>
                 <h3 className='font-heading relative mt-5 text-xl font-semibold'>{step.title}</h3>
@@ -378,13 +376,13 @@ export default async function HomePage() {
               >
                 <div className='relative aspect-[4/3] overflow-hidden rounded-[1.15rem]'>
                   <Image
-                    src={city.imageUrl || `/images/cities/city-0${(index % 6) + 1}.jpg`}
+                    src={mediaUrl(city.imageUrl) ?? `/images/cities/city-0${(index % 6) + 1}.jpg`}
                     alt={city.name}
                     fill
                     sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
                     className='object-cover transition-transform duration-700 group-hover:scale-110'
                   />
-                  <div className='absolute inset-0 bg-gradient-to-t from-[#080f24]/85 via-[#080f24]/15 to-transparent' />
+                  <div className='absolute inset-0 bg-gradient-to-t from-[#04180f]/85 via-[#04180f]/15 to-transparent' />
                   <span className='glass-dark absolute top-3 right-3 flex size-9 items-center justify-center rounded-full text-white opacity-0 transition duration-300 group-hover:opacity-100'>
                     <ArrowUpRight className='size-4' />
                   </span>
@@ -392,7 +390,7 @@ export default async function HomePage() {
                     <div>
                       <p className='font-heading text-xl font-semibold'>{city.name}</p>
                       <p className='mt-0.5 flex items-center gap-1.5 text-xs text-slate-200/85'>
-                        <MapPin className='size-3.5 text-[#a9bcff]' />
+                        <MapPin className='size-3.5 text-[#a9e7c2]' />
                         {[city.stateName, city.stateAbbreviation, city.countryName].filter(Boolean).join(' · ')}
                       </p>
                     </div>
@@ -407,33 +405,69 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* Featured agents */}
-      <section className='pb-4'>
-        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-          <SectionHeading
-            eyebrow='Meet the team'
-            title='Local experts who know every street'
-            description='Our featured agents combine market insight with a genuinely helpful, human approach.'
-            action={
-              <Button asChild variant='outline' className='h-10 rounded-xl border-white/70 bg-white/55 backdrop-blur-md dark:border-white/10 dark:bg-white/5'>
-                <Link href='/agents'>
-                  Meet all agents
-                  <ArrowRight className='size-4' />
-                </Link>
-              </Button>
-            }
-          />
-          <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-4'>
-            {home.featuredAgents.map((agent) => (
-              <AgentCard key={agent.id} agent={agent} />
-            ))}
+      {/* Our Development */}
+      {developmentPages && developmentPages.length > 0 ? (
+        <section className='pb-4'>
+          <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
+            <SectionHeading
+              eyebrow='Our Development'
+              title='Signature places shaped by OakTree'
+              description='Explore the residential developments we are creating across Zambia — thoughtfully planned for modern living and lasting value.'
+              action={
+                <Button asChild variant='outline' className='h-10 rounded-xl border-white/70 bg-white/55 backdrop-blur-md dark:border-white/10 dark:bg-white/5'>
+                  <Link href='/pages/our-development'>
+                    Learn about our developments
+                    <ArrowRight className='size-4' />
+                  </Link>
+                </Button>
+              }
+            />
+            <div className='grid gap-6 md:grid-cols-2'>
+              {developmentPages.map((page) => {
+                const image = mediaUrl(page.imageUrl)
+
+                return (
+                  <Link
+                    key={page.slug}
+                    href={`/pages/${page.slug}`}
+                    className='glass glass-hover group relative overflow-hidden rounded-3xl p-2'
+                  >
+                    <div className='relative aspect-[16/10] overflow-hidden rounded-[1.15rem] bg-gradient-to-br from-primary/25 via-emerald-900/15 to-[#04180f]/20'>
+                      {image ? (
+                        <Image
+                          src={image}
+                          alt={page.title}
+                          fill
+                          sizes='(max-width: 768px) 100vw, 50vw'
+                          className='object-cover transition duration-700 group-hover:scale-105'
+                        />
+                      ) : (
+                        <div className='flex size-full items-center justify-center text-primary'>
+                          <Building2 className='size-14' />
+                        </div>
+                      )}
+                      <div className='absolute inset-0 bg-gradient-to-t from-[#04180f]/85 via-[#04180f]/20 to-transparent' />
+                      <span className='glass-dark absolute top-3 right-3 flex size-9 items-center justify-center rounded-full text-white opacity-0 transition duration-300 group-hover:opacity-100'>
+                        <ArrowUpRight className='size-4' />
+                      </span>
+                      <div className='absolute inset-x-0 bottom-0 p-6 text-white'>
+                        <p className='font-heading text-2xl font-semibold'>{page.title}</p>
+                        {page.description ? (
+                          <p className='mt-1.5 line-clamp-2 max-w-lg text-sm text-slate-200/85'>{page.description}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                  </Link>
+                )
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      ) : null}
 
       {/* Testimonials */}
       <section className='section-padding relative overflow-hidden'>
-        <div className='pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[26rem] -translate-y-1/2 bg-gradient-to-r from-primary/10 via-transparent to-[#4f7cf7]/10 blur-2xl' />
+        <div className='pointer-events-none absolute inset-x-0 top-1/2 -z-10 h-[26rem] -translate-y-1/2 bg-gradient-to-r from-primary/10 via-transparent to-[#3fd68f]/10 blur-2xl' />
         <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
           <SectionHeading
             align='center'
@@ -442,23 +476,6 @@ export default async function HomePage() {
             description='Real words from people who found their place with OakTree Estates.'
           />
           <TestimonialsShowcase testimonials={home.testimonials} />
-        </div>
-      </section>
-
-      {/* Packages */}
-      <section className='pb-4'>
-        <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
-          <SectionHeading
-            align='center'
-            eyebrow='For agents & owners'
-            title='Simple plans for every listing'
-            description='Buy listing credits once, publish when you are ready. New agents start with 5 free credits.'
-          />
-          <div className='mx-auto grid max-w-5xl gap-6 md:grid-cols-3'>
-            {home.packages.map((plan) => (
-              <PricingCard key={plan.id} plan={plan} href='/account/packages' ctaLabel='Choose plan' />
-            ))}
-          </div>
         </div>
       </section>
 
@@ -491,17 +508,17 @@ export default async function HomePage() {
         <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>
           <div className='relative isolate overflow-hidden rounded-[2.5rem] shadow-2xl'>
             <Image
-              src={s.ctaImage || '/images/cta/cta-01.jpg'}
-              alt='List your property with OakTree Estates'
+              src={mediaUrl(s.ctaImage) ?? '/images/cta/cta-01.jpg'}
+              alt='Find your next home with OakTree Estates'
               fill
               sizes='(max-width: 1280px) 100vw, 1216px'
               className='-z-10 object-cover'
             />
-            <div className='absolute inset-0 -z-10 bg-gradient-to-r from-[#080f24]/94 via-[#0c1530]/82 to-[#0c1530]/45' />
+            <div className='absolute inset-0 -z-10 bg-gradient-to-r from-[#04180f]/94 via-[#0a281a]/82 to-[#0a281a]/45' />
             <div className='grid gap-10 p-8 text-white sm:p-12 lg:grid-cols-12 lg:p-16'>
               <div className='lg:col-span-7'>
-                <span className='glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.68rem] font-bold tracking-[0.18em] text-[#c7d6ff] uppercase'>
-                  List with confidence
+                <span className='glass-dark inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.68rem] font-bold tracking-[0.18em] text-[#c9f5dc] uppercase'>
+                  Here to help you move
                 </span>
                 <h2 className='font-heading mt-5 max-w-xl text-3xl leading-tight font-semibold sm:text-4xl lg:text-[2.65rem]'>
                   {s.ctaTitle}
@@ -509,8 +526,8 @@ export default async function HomePage() {
                 <p className='mt-4 max-w-xl text-base leading-relaxed text-slate-200/85'>{s.ctaText}</p>
                 <div className='mt-7 flex flex-wrap gap-3'>
                   <Button asChild size='lg' className='h-12 rounded-xl px-6 font-semibold shadow-lg shadow-primary/30'>
-                    <Link href='/account/properties/new'>
-                      List your property
+                    <Link href='/properties'>
+                      Browse properties
                       <ArrowRight className='size-4' />
                     </Link>
                   </Button>
@@ -520,36 +537,30 @@ export default async function HomePage() {
                     variant='outline'
                     className='glass-dark h-12 rounded-xl border-white/20 px-6 font-semibold text-white hover:bg-white/15 hover:text-white dark:border-white/20 dark:bg-white/10'
                   >
-                    <Link href='/register'>Become an agent</Link>
+                    <Link href='/contact'>Talk to our team</Link>
                   </Button>
                 </div>
               </div>
 
               <div className='flex items-center lg:col-span-5 lg:justify-end'>
                 <div className='glass-dark w-full max-w-sm rounded-3xl p-6'>
-                  <p className='text-xs font-bold tracking-[0.18em] text-[#a9bcff] uppercase'>Why agents choose OakTree</p>
+                  <p className='text-xs font-bold tracking-[0.18em] text-[#a9e7c2] uppercase'>Why clients choose OakTree</p>
                   <ul className='mt-4 space-y-3.5 text-sm text-slate-100'>
                     {[
-                      'Reach motivated buyers and renters in 12+ cities',
-                      'Quality-checked listings published fast',
-                      'Clear dashboard, credits and performance stats',
-                      'Dedicated local support from day one'
+                      'Verified homes for sale and rent across Zambia',
+                      'One dedicated in-house team from viewing to handover',
+                      'Clear advice on buying, renting and selling',
+                      'Local market knowledge you can rely on'
                     ].map((item) => (
                       <li key={item} className='flex items-start gap-2.5'>
-                        <CheckCircle2 className='mt-0.5 size-4.5 shrink-0 text-[#8ef0c0]' />
+                        <CheckCircle2 className='mt-0.5 size-4.5 shrink-0 text-[#9df5c9]' />
                         {item}
                       </li>
                     ))}
                   </ul>
                   <div className='mt-6 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3'>
-                    <span className='text-xs text-slate-300'>New agent welcome bonus</span>
-                    <span
-                      className={cn(
-                        'font-heading text-lg font-bold text-white'
-                      )}
-                    >
-                      5 free credits
-                    </span>
+                    <span className='text-xs text-slate-300'>Personal buyer & renter support</span>
+                    <span className='font-heading text-base font-bold text-white'>Here for you</span>
                   </div>
                 </div>
               </div>
@@ -567,11 +578,11 @@ function HomeOffline() {
   return (
     <section className='relative isolate overflow-hidden'>
       <div className='absolute inset-0 -z-10'>
-        <Image src={s.heroImage} alt='' fill priority className='object-cover' />
-        <div className='absolute inset-0 bg-gradient-to-r from-[#080f24]/94 via-[#0d1736]/82 to-[#0d1736]/55' />
+        <Image src={mediaUrl(s.heroImage) ?? '/images/hero/hero-01.jpg'} alt='' fill priority className='object-cover' />
+        <div className='absolute inset-0 bg-gradient-to-r from-[#04180f]/94 via-[#0a2b1c]/82 to-[#0a2b1c]/55' />
       </div>
-      <div className='mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-4 py-20 text-white sm:px-6 lg:px-8'>
-        <span className='glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-[#c7d6ff] uppercase'>
+      <div className='mx-auto flex min-h-[70vh] max-w-7xl flex-col justify-center px-4 pt-36 pb-20 text-white sm:px-6 lg:px-8'>
+        <span className='glass-dark inline-flex w-fit items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-[#c9f5dc] uppercase'>
           {s.heroEyebrow}
         </span>
         <h1 className='font-heading mt-5 max-w-3xl text-4xl leading-[1.05] font-semibold sm:text-5xl lg:text-6xl'>

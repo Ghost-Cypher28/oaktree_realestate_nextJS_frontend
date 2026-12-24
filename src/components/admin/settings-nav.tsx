@@ -2,12 +2,13 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Code2, Globe, Link2, Mail, Palette, Share2 } from 'lucide-react'
+import { Coins, Code2, Globe, Link2, Mail, Palette, Share2 } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
 const SETTINGS_TABS = [
   { href: '/admin/settings/general', label: 'General', icon: Palette },
+  { href: '/admin/settings/currencies', label: 'Currencies', icon: Coins },
   { href: '/admin/settings/email', label: 'Email', icon: Mail },
   { href: '/admin/settings/languages', label: 'Languages', icon: Globe },
   { href: '/admin/settings/permalink', label: 'Permalink', icon: Link2 },

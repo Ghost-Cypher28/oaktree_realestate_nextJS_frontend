@@ -12,8 +12,8 @@ import type { Agent } from '@/lib/types'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Our agents',
-  description: 'Meet the trusted local real-estate specialists behind OakTree Estates.'
+  title: 'Our team',
+  description: 'Meet the in-house real-estate specialists behind OakTree Estates.'
 }
 
 export default async function AgentsPage() {
@@ -22,18 +22,18 @@ export default async function AgentsPage() {
   return (
     <>
       <PageHero
-        eyebrow='Meet the team'
-        title='Local experts who know every street'
-        description='Our agents pair deep neighbourhood knowledge with a calm, clear process from first viewing to closing day.'
-        crumbs={[{ label: 'Agents' }]}
+        eyebrow='Our in-house team'
+        title='The people behind your next move'
+        description='Our in-house team pairs deep neighbourhood knowledge with a calm, clear process from first viewing to closing day.'
+        crumbs={[{ label: 'Our team' }]}
       />
 
       <div className='mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8'>
         {agents.length === 0 ? (
           <EmptyState
             icon={<UserSearch className='size-7' />}
-            title='No agents to show yet'
-            description='Agent profiles will appear here as soon as the team is seeded.'
+            title='Our team profiles are coming soon'
+            description='In-house team profiles will appear here shortly.'
           />
         ) : (
           <div className='grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'>
@@ -48,16 +48,16 @@ export default async function AgentsPage() {
           <div className='relative flex flex-col items-start justify-between gap-5 md:flex-row md:items-center'>
             <div>
               <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
-                Join OakTree
+                Here to help
               </span>
-              <h2 className='font-heading mt-2 text-2xl font-semibold sm:text-3xl'>Are you a local property expert?</h2>
+              <h2 className='font-heading mt-2 text-2xl font-semibold sm:text-3xl'>Questions about a property or the buying process?</h2>
               <p className='mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground'>
-                Create your agent profile in minutes. New agents receive 5 free listing credits and a full dashboard to
-                manage every property.
+                Talk directly with OakTree’s in-house team. We can arrange viewings, answer neighbourhood questions
+                and guide you from first offer to handover.
               </p>
             </div>
             <Button asChild size='lg' className='h-12 shrink-0 rounded-xl px-7 font-semibold shadow-lg shadow-primary/25'>
-              <Link href='/register'>Become an agent</Link>
+              <Link href='/contact'>Talk to our team</Link>
             </Button>
           </div>
         </div>

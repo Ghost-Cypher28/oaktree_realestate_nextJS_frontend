@@ -10,7 +10,6 @@ import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { getApiErrorMessage } from '@/lib/api'
-import { DEMO_ACCOUNTS } from '@/lib/site-config'
 import { glassField } from '@/lib/styles'
 import { cn } from '@/lib/utils'
 
@@ -47,7 +46,7 @@ export function LoginForm({ next }: { next?: string }) {
       </span>
       <h1 className='font-heading mt-2 text-3xl font-semibold tracking-tight'>Sign in to OakTree</h1>
       <p className='mt-2 text-sm leading-relaxed text-muted-foreground'>
-        Manage your listings, saved homes and consultation requests in one place.
+        Access your saved homes, consultation requests and account details in one place.
       </p>
 
       {error ? (
@@ -105,42 +104,13 @@ export function LoginForm({ next }: { next?: string }) {
         </Button>
       </form>
 
-      <div className='mt-7'>
-        <div className='flex items-center gap-3 text-[0.68rem] font-bold tracking-wider text-muted-foreground uppercase'>
-          <span className='h-px flex-1 bg-foreground/10' />
-          Demo accounts
-          <span className='h-px flex-1 bg-foreground/10' />
-        </div>
-        <div className='mt-3 grid gap-2 sm:grid-cols-3'>
-          {DEMO_ACCOUNTS.map((account) => (
-            <button
-              key={account.label}
-              type='button'
-              onClick={() => {
-                setEmail(account.email)
-                setPassword(account.password)
-                setError(null)
-                toast(`${account.label} credentials filled — press Sign in.`, 'info')
-              }}
-              className='glass-subtle rounded-xl border px-3 py-2.5 text-left transition hover:-translate-y-0.5 hover:bg-white/70 dark:border-white/10 dark:hover:bg-white/10'
-            >
-              <span className='block text-xs font-bold'>{account.label}</span>
-              <span className='mt-0.5 block truncate text-[0.65rem] text-muted-foreground'>{account.description}</span>
-            </button>
-          ))}
-        </div>
-        <p className='mt-2 text-center text-[0.68rem] text-muted-foreground'>
-          Seeded local accounts for this template — no real credentials are stored.
-        </p>
-      </div>
-
       <p className='mt-7 text-center text-sm text-muted-foreground'>
         New to OakTree?{' '}
         <Link
           href={next ? `/register?next=${encodeURIComponent(next)}` : '/register'}
           className='font-semibold text-primary underline-offset-4 hover:underline'
         >
-          Create an agent account
+          Create an account
         </Link>
       </p>
     </div>

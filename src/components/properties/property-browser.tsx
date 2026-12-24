@@ -34,6 +34,7 @@ import {
   filtersToQuery,
   type PropertyFiltersState
 } from '@/lib/property-search'
+import { mediaUrl } from '@/lib/api'
 import { formatPrice, initials, typeLabel } from '@/lib/format'
 import { glassField, glassSelect } from '@/lib/styles'
 import type { Category, City, Feature, PageResponse, PropertyCard as PropertyCardType, PropertyType } from '@/lib/types'
@@ -596,7 +597,7 @@ function FilterPanel({
 function PropertyRow({ property }: { property: PropertyCardType }) {
   const wishlist = useWishlist()
   const saved = wishlist.has(property.id)
-  const image = property.image || property.images?.[0] || '/images/hero/hero-01.jpg'
+  const image = mediaUrl(property.image || property.images?.[0]) ?? '/images/hero/hero-01.jpg'
   const location = [property.cityName, property.stateAbbreviation].filter(Boolean).join(', ') || property.address || 'United States'
 
   return (
@@ -646,7 +647,7 @@ function PropertyRow({ property }: { property: PropertyCardType }) {
             </h3>
           </div>
           <div className='shrink-0 text-right'>
-            <p className='font-heading text-xl font-bold tracking-tight'>{formatPrice(property.price, property.period)}</p>
+            <p className='font-heading text-xl font-bold tracking-tight'>{formatPrice(property.price, property.period, property.currency)}</p>
             {property.label ? (
               <span className='mt-1 inline-block rounded-full bg-amber-400/20 px-2 py-0.5 text-[0.65rem] font-bold tracking-wide text-amber-700 uppercase dark:text-amber-300'>
                 {property.label}
@@ -666,7 +667,7 @@ function PropertyRow({ property }: { property: PropertyCardType }) {
           </span>
           <span className='inline-flex items-center gap-1.5'>
             <Ruler className='size-4 text-primary/80' />
-            <strong className='font-semibold text-foreground'>{property.square ? property.square.toLocaleString() : 0}</strong> sqft
+            <strong className='font-semibold text-foreground'>{property.square ? property.square.toLocaleString() : 0}</strong> {property.unit || 'sq ft'}
           </span>
           <span className='inline-flex items-center gap-1.5'>
             <Star className='size-4 fill-amber-400 text-amber-400' />
@@ -678,7 +679,7 @@ function PropertyRow({ property }: { property: PropertyCardType }) {
         <div className='mt-auto flex flex-wrap items-center justify-between gap-3 pt-4'>
           <div className='flex items-center gap-2'>
             <Avatar className='size-8'>
-              {property.authorAvatar ? <AvatarImage src={property.authorAvatar} alt={property.authorName ?? ''} /> : null}
+              {property.authorAvatar ? <AvatarImage src={mediaUrl(property.authorAvatar) ?? property.authorAvatar} alt={property.authorName ?? ''} /> : null}
               <AvatarFallback className='bg-primary/15 text-[0.62rem] font-bold text-primary'>
                 {initials(property.authorName)}
               </AvatarFallback>

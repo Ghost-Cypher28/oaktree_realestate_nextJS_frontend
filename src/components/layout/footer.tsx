@@ -4,7 +4,7 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { Logo } from '@/components/layout/logo'
 import { NewsletterForm } from '@/components/shared/newsletter-form'
 import { FALLBACK_SETTINGS } from '@/lib/site-config'
-import type { SiteSettings } from '@/lib/types'
+import type { DevelopmentPage, SiteSettings } from '@/lib/types'
 
 function SocialIcon({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   return (
@@ -20,14 +20,20 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
   )
 }
 
-export function Footer({ settings }: { settings: SiteSettings | null }) {
+export function Footer({
+  settings,
+  developmentPages = []
+}: {
+  settings: SiteSettings | null
+  developmentPages?: DevelopmentPage[]
+}) {
   const s = settings ?? FALLBACK_SETTINGS
 
   return (
-    <footer className='relative mt-24 overflow-hidden bg-[#141b30] text-slate-300'>
+    <footer className='relative mt-24 overflow-hidden bg-[var(--footer)] text-emerald-50/75'>
       <div className='pointer-events-none absolute inset-0'>
         <div className='absolute -top-40 left-1/4 size-[30rem] rounded-full bg-primary/25 blur-3xl' />
-        <div className='absolute -bottom-48 right-0 size-[26rem] rounded-full bg-[#2b7bb9]/20 blur-3xl' />
+        <div className='absolute -bottom-48 right-0 size-[26rem] rounded-full bg-[#3fbf7f]/15 blur-3xl' />
         <div className='absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent' />
       </div>
 
@@ -91,8 +97,8 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
                 </Link>
               </li>
               <li>
-                <Link href='/agents' className='transition hover:text-white'>
-                  Our agents
+                <Link href='/contact' className='transition hover:text-white'>
+                  Contact us
                 </Link>
               </li>
               <li>
@@ -109,21 +115,18 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
           </div>
 
           <div className='lg:col-span-2'>
-            <h3 className='font-heading text-sm font-semibold tracking-[0.18em] text-white uppercase'>For agents</h3>
+            <h3 className='font-heading text-sm font-semibold tracking-[0.18em] text-white uppercase'>Our Development</h3>
             <ul className='mt-5 space-y-3 text-sm text-slate-400'>
+              {developmentPages.map((page) => (
+                <li key={page.slug}>
+                  <Link href={`/pages/${page.slug}`} className='transition hover:text-white'>
+                    {page.title}
+                  </Link>
+                </li>
+              ))}
               <li>
-                <Link href='/register' className='transition hover:text-white'>
-                  Become an agent
-                </Link>
-              </li>
-              <li>
-                <Link href='/account/properties/new' className='transition hover:text-white'>
-                  Submit a property
-                </Link>
-              </li>
-              <li>
-                <Link href='/packages' className='transition hover:text-white'>
-                  Listing packages
+                <Link href='/properties' className='transition hover:text-white'>
+                  Browse all homes
                 </Link>
               </li>
               <li>
@@ -133,7 +136,7 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
               </li>
               <li>
                 <Link href='/contact' className='transition hover:text-white'>
-                  Help & contact
+                  Book a viewing
                 </Link>
               </li>
             </ul>
@@ -148,23 +151,23 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
 
             <ul className='mt-6 space-y-3 text-sm text-slate-400'>
               <li className='flex items-start gap-3'>
-                <MapPin className='mt-0.5 size-4 shrink-0 text-[#8aa8ff]' />
+                <MapPin className='mt-0.5 size-4 shrink-0 text-[#8fe0b8]' />
                 <span>{s.address}</span>
               </li>
               <li className='flex items-center gap-3'>
-                <Phone className='size-4 shrink-0 text-[#8aa8ff]' />
+                <Phone className='size-4 shrink-0 text-[#8fe0b8]' />
                 <a href={`tel:${s.hotline}`} className='transition hover:text-white'>
                   {s.hotline}
                 </a>
               </li>
               <li className='flex items-center gap-3'>
-                <Mail className='size-4 shrink-0 text-[#8aa8ff]' />
+                <Mail className='size-4 shrink-0 text-[#8fe0b8]' />
                 <a href={`mailto:${s.email}`} className='transition hover:text-white'>
                   {s.email}
                 </a>
               </li>
               <li className='flex items-center gap-3'>
-                <Clock className='size-4 shrink-0 text-[#8aa8ff]' />
+                <Clock className='size-4 shrink-0 text-[#8fe0b8]' />
                 <span>{s.workingHours}</span>
               </li>
             </ul>
@@ -180,7 +183,6 @@ export function Footer({ settings }: { settings: SiteSettings | null }) {
             <Link href='/cookie-policy' className='transition hover:text-white'>
               Cookie policy
             </Link>
-            <span className='text-slate-600'>Next.js + Spring Boot template</span>
           </div>
         </div>
       </div>

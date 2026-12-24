@@ -4,11 +4,13 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowRight, FileText } from 'lucide-react'
 
+import { DevelopmentPage } from '@/components/developments/development-page'
 import { PageHero } from '@/components/shared/page-hero'
 import { ProseContent } from '@/components/shared/prose-content'
 import { Button } from '@/components/ui/button'
 import { mediaUrl, serverGet } from '@/lib/api'
-import type { PageContent } from '@/lib/types'
+import { FALLBACK_SETTINGS } from '@/lib/site-config'
+import type { PageContent, SiteSettings } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,6 +33,12 @@ export default async function PublicCmsPage({ params }: Params) {
   const page = await serverGet<PageContent>(`/api/pages/${encodeURIComponent(slug)}`)
 
   if (!page) notFound()
+
+  if (page.template?.trim().toLowerCase() === 'development') {
+    const settings = await serverGet<SiteSettings>('/api/site-settings')
+
+    return <DevelopmentPage page={page} siteName={settings?.siteName || FALLBACK_SETTINGS.siteName} />
+  }
 
   const cover = mediaUrl(page.imageUrl)
 

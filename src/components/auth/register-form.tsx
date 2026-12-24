@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { AlertCircle, Eye, EyeOff, Sparkles, UserPlus } from 'lucide-react'
+import { AlertCircle, Eye, EyeOff, Heart, UserPlus } from 'lucide-react'
 
 import { useAuth } from '@/components/providers/auth-provider'
 import { useToast } from '@/components/providers/toast-provider'
@@ -60,7 +60,7 @@ export function RegisterForm({ next }: { next?: string }) {
         confirmPassword: form.confirmPassword,
         phone: form.phone.trim() || undefined
       })
-      toast(`Welcome to OakTree Estates, ${account.firstName}! 5 listing credits added.`)
+      toast(`Welcome to OakTree Estates, ${account.firstName}!`)
       router.push(next && next.startsWith('/') ? next : '/account/dashboard')
     } catch (err) {
       setError(getApiErrorMessage(err))
@@ -74,18 +74,18 @@ export function RegisterForm({ next }: { next?: string }) {
       <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
         Join OakTree
       </span>
-      <h1 className='font-heading mt-2 text-3xl font-semibold tracking-tight'>Create your agent account</h1>
+      <h1 className='font-heading mt-2 text-3xl font-semibold tracking-tight'>Create your OakTree account</h1>
       <p className='mt-2 text-sm leading-relaxed text-muted-foreground'>
-        List properties, manage enquiries and grow your portfolio. Sign-up is free and takes less than a minute.
+        Save your favourite homes and connect with our in-house team. Sign-up is free and takes less than a minute.
       </p>
 
       <div className='glass-subtle mt-5 flex items-center gap-3 rounded-2xl border border-primary/25 bg-primary/5 px-4 py-3'>
         <span className='flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-lg shadow-primary/25'>
-          <Sparkles className='size-4' />
+          <Heart className='size-4' />
         </span>
         <p className='text-xs leading-relaxed text-foreground/85'>
-          <strong className='font-semibold'>5 free listing credits</strong> are added automatically — enough to publish
-          your first five properties after review.
+          <strong className='font-semibold'>Your personal home search</strong> — save properties, revisit your shortlist
+          and request viewings whenever you are ready.
         </p>
       </div>
 

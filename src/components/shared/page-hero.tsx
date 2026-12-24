@@ -27,7 +27,7 @@ export function PageHero({
     <section className={cn('relative overflow-hidden pt-10 pb-10 sm:pt-14 sm:pb-12', className)}>
       <div className='pointer-events-none absolute inset-0 -z-10'>
         <div className='absolute -top-28 right-[8%] size-80 rounded-full bg-primary/15 blur-3xl' />
-        <div className='absolute top-10 left-[5%] size-56 rounded-full bg-[#4f7cf7]/10 blur-3xl' />
+        <div className='absolute top-10 left-[5%] size-56 rounded-full bg-[#3fd68f]/10 blur-3xl' />
       </div>
 
       <div className='mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'>

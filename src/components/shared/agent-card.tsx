@@ -4,6 +4,7 @@ import { ArrowUpRight, Building2, Mail, Phone } from 'lucide-react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
+import { mediaUrl } from '@/lib/api'
 import { initials } from '@/lib/format'
 import type { Agent } from '@/lib/types'
 
@@ -16,9 +17,9 @@ export function AgentCard({ agent }: { agent: Agent }) {
         </span>
       ) : null}
       <div className='relative'>
-        <div className='absolute -inset-2 rounded-full bg-gradient-to-br from-primary/30 to-[#4f7cf7]/10 blur-lg transition group-hover:opacity-100' />
+        <div className='absolute -inset-2 rounded-full bg-gradient-to-br from-primary/30 to-[#3fd68f]/10 blur-lg transition group-hover:opacity-100' />
         <Avatar className='relative size-24 shadow-xl ring-4 ring-white/70 dark:ring-white/10'>
-          {agent.avatarUrl ? <AvatarImage src={agent.avatarUrl} alt={agent.name} className='object-cover' /> : null}
+          {agent.avatarUrl ? <AvatarImage src={mediaUrl(agent.avatarUrl) ?? agent.avatarUrl} alt={agent.name} className='object-cover' /> : null}
           <AvatarFallback className='font-heading bg-primary/15 text-2xl font-bold text-primary'>
             {initials(agent.name)}
           </AvatarFallback>
@@ -78,7 +79,7 @@ export function FeaturedAgentCard({
       className='glass-subtle group flex items-center gap-4 rounded-2xl p-3.5 transition hover:-translate-y-0.5 hover:bg-white/60 dark:hover:bg-white/10'
     >
       <Avatar className='size-12 ring-2 ring-white/70 dark:ring-white/10'>
-        {avatar ? <Image src={avatar} alt={name} width={48} height={48} className='size-full object-cover' /> : null}
+        {avatar ? <Image src={mediaUrl(avatar) ?? avatar} alt={name} width={48} height={48} className='size-full object-cover' /> : null}
         <AvatarFallback className='text-xs font-bold'>{initials(name)}</AvatarFallback>
       </Avatar>
       <div className='min-w-0 flex-1'>

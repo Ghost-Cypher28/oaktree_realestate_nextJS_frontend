@@ -13,23 +13,184 @@ import {
   Eye,
   Heart,
   ImageOff,
+  Mail,
   PlusCircle,
   ReceiptText,
+  Settings,
   Sparkles,
   Star
 } from 'lucide-react'
 
 import { useAuth } from '@/components/providers/auth-provider'
+import { useWishlist } from '@/components/providers/wishlist-provider'
 import { StatusBadge } from '@/components/shared/empty-state'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { formatDate, formatNumber, formatPrice, formatRelative } from '@/lib/format'
-import type { PageResponse, PropertyCard, Transaction } from '@/lib/types'
+import type { Account, PageResponse, PropertyCard, Transaction } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
 export default function AccountDashboardPage() {
-  const { user } = useAuth()
+  const { user, isAdmin, isAgent } = useAuth()
+
+  if (!user) return null
+
+  if (isAdmin || isAgent) return <ManagerDashboard user={user} />
+
+  return <CustomerDashboard user={user} />
+}
+
+function CustomerDashboard({ user }: { user: Account }) {
+  const wishlist = useWishlist()
+
+  const statCards = [
+    {
+      label: 'Saved homes',
+      value: formatNumber(wishlist.ready ? wishlist.count : 0),
+      hint: 'Properties on your shortlist',
+      icon: Heart,
+      tone: 'bg-primary/12 text-primary',
+      href: '/wishlist'
+    },
+    {
+      label: 'Account type',
+      value: 'Member',
+      hint: 'Personal OakTree home search',
+      icon: Sparkles,
+      tone: 'bg-sky-500/15 text-sky-700 dark:text-sky-300',
+      href: '/account/settings'
+    },
+    {
+      label: 'Member since',
+      value: formatDate(user.createdAt, { month: 'short', year: 'numeric' }),
+      hint: `Signed in as ${user.username}`,
+      icon: Clock,
+      tone: 'bg-amber-500/15 text-amber-700 dark:text-amber-300',
+      href: '/account/settings'
+    }
+  ]
+
+  const quickActions = [
+    {
+      href: '/properties',
+      label: 'Browse properties',
+      description: 'Explore homes for sale and rent',
+      icon: Compass
+    },
+    {
+      href: '/wishlist',
+      label: 'Saved homes',
+      description: 'Return to your shortlisted properties',
+      icon: Heart
+    },
+    {
+      href: '/contact',
+      label: 'Book a viewing',
+      description: 'Speak with our in-house team',
+      icon: Mail
+    },
+    {
+      href: '/account/settings',
+      label: 'Account settings',
+      description: 'Update your details and password',
+      icon: Settings
+    }
+  ]
+
+  return (
+    <div className='space-y-7'>
+      <section className='glass relative overflow-hidden rounded-3xl p-6 sm:p-8'>
+        <div className='pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-primary/20 blur-3xl' />
+        <div className='pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-[#3fd68f]/15 blur-3xl' />
+        <div className='relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between'>
+          <div>
+            <span className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase'>Your account</span>
+            <h1 className='font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl'>
+              Welcome back, {user.firstName}.
+            </h1>
+            <p className='mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground'>
+              Pick up where you left off: revisit your saved homes, explore new listings or ask our team to arrange a
+              viewing.
+            </p>
+          </div>
+          <Button asChild className='h-11 shrink-0 rounded-xl px-5 font-semibold shadow-lg shadow-primary/25'>
+            <Link href='/properties'>
+              <Compass className='size-4' />
+              Browse properties
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <section className='grid gap-4 sm:grid-cols-3'>
+        {statCards.map((card) => {
+          const Icon = card.icon
+
+          return (
+            <Link key={card.label} href={card.href} className='glass glass-hover group rounded-3xl p-5 transition'>
+              <div className='flex items-start justify-between gap-3'>
+                <span className='text-[0.68rem] font-bold tracking-wider text-muted-foreground uppercase'>
+                  {card.label}
+                </span>
+                <span className={cn('flex size-9 items-center justify-center rounded-xl', card.tone)}>
+                  <Icon className='size-4.5' />
+                </span>
+              </div>
+              <p className='font-heading mt-3 text-3xl font-semibold tracking-tight'>{card.value}</p>
+              <p className='mt-1 text-xs text-muted-foreground'>{card.hint}</p>
+            </Link>
+          )
+        })}
+      </section>
+
+      <section className='grid gap-4 sm:grid-cols-2 xl:grid-cols-4'>
+        {quickActions.map((action) => {
+          const Icon = action.icon
+
+          return (
+            <Link
+              key={action.href}
+              href={action.href}
+              className='glass-subtle group flex items-center gap-3.5 rounded-2xl border p-4 transition hover:-translate-y-0.5 hover:bg-white/70 dark:border-white/10 dark:hover:bg-white/10'
+            >
+              <span className='flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground'>
+                <Icon className='size-5' />
+              </span>
+              <span className='min-w-0 flex-1'>
+                <span className='block text-sm font-semibold'>{action.label}</span>
+                <span className='mt-0.5 block truncate text-xs text-muted-foreground'>{action.description}</span>
+              </span>
+              <ArrowRight className='size-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary' />
+            </Link>
+          )
+        })}
+      </section>
+
+      <section className='glass relative overflow-hidden rounded-3xl p-6 sm:p-8'>
+        <div className='pointer-events-none absolute -top-20 -right-12 size-56 rounded-full bg-[#3fd68f]/15 blur-3xl' />
+        <div className='relative flex flex-col items-start justify-between gap-5 md:flex-row md:items-center'>
+          <div>
+            <span className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase'>We are here to help</span>
+            <h2 className='font-heading mt-2 text-2xl font-semibold'>Found a home you would like to see?</h2>
+            <p className='mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground'>
+              Our in-house team can arrange a viewing, answer questions about a neighbourhood or help you prepare an
+              offer from start to finish.
+            </p>
+          </div>
+          <Button asChild size='lg' className='h-12 shrink-0 rounded-xl px-6 font-semibold shadow-lg shadow-primary/25'>
+            <Link href='/contact'>
+              Book a viewing
+              <ArrowRight className='size-4' />
+            </Link>
+          </Button>
+        </div>
+      </section>
+    </div>
+  )
+}
+
+function ManagerDashboard({ user }: { user: Account }) {
   const [properties, setProperties] = useState<PropertyCard[]>([])
   const [total, setTotal] = useState(0)
   const [transactions, setTransactions] = useState<Transaction[]>([])
@@ -58,8 +219,6 @@ export default function AccountDashboardPage() {
   useEffect(() => {
     load()
   }, [load])
-
-  if (!user) return null
 
   const approved = properties.filter((item) => item.moderation === 'approved').length
   const pending = properties.filter((item) => item.moderation === 'pending').length
@@ -112,11 +271,11 @@ export default function AccountDashboardPage() {
     <div className='space-y-7'>
       <section className='glass relative overflow-hidden rounded-3xl p-6 sm:p-8'>
         <div className='pointer-events-none absolute -top-20 -right-16 size-56 rounded-full bg-primary/20 blur-3xl' />
-        <div className='pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-[#4f7cf7]/15 blur-3xl' />
+        <div className='pointer-events-none absolute -bottom-24 left-1/3 size-48 rounded-full bg-[#3fd68f]/15 blur-3xl' />
         <div className='relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between'>
           <div>
             <span className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase'>
-              Your dashboard
+              Listing dashboard
             </span>
             <h1 className='font-heading mt-2 text-2xl font-semibold tracking-tight sm:text-3xl'>
               Welcome back, {user.firstName}.
@@ -220,7 +379,7 @@ export default function AccountDashboardPage() {
                 </span>
                 <p className='mt-3 text-sm font-semibold'>No properties yet</p>
                 <p className='mt-1 max-w-xs text-xs leading-relaxed text-muted-foreground'>
-                  Publish your first listing — new accounts start with 5 free credits.
+                  Publish your first listing from the OakTree team dashboard.
                 </p>
                 <Button asChild size='sm' className='mt-4 rounded-xl'>
                   <Link href='/account/properties/new'>
@@ -238,7 +397,7 @@ export default function AccountDashboardPage() {
                 >
                   <div className='relative size-16 shrink-0 overflow-hidden rounded-xl bg-foreground/5'>
                     {property.image ? (
-                      <Image src={property.image} alt={property.name} fill sizes='64px' className='object-cover' />
+                      <Image src={mediaUrl(property.image) ?? property.image} alt={property.name} fill sizes='64px' className='object-cover' />
                     ) : (
                       <span className='flex size-full items-center justify-center text-muted-foreground'>
                         <ImageOff className='size-5' />
@@ -253,7 +412,7 @@ export default function AccountDashboardPage() {
                     <div className='mt-1.5 flex flex-wrap items-center gap-2'>
                       <StatusBadge moderation={property.moderation} published={property.published} />
                       <span className='text-xs font-semibold text-primary'>
-                        {formatPrice(property.price, property.period)}
+                        {formatPrice(property.price, property.period, property.currency)}
                       </span>
                     </div>
                   </div>

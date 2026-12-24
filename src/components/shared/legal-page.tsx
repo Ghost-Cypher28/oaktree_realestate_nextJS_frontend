@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import { PageHero } from '@/components/shared/page-hero'
 import { ProseContent } from '@/components/shared/prose-content'
-import { serverGet } from '@/lib/api'
+import { mediaUrl, serverGet } from '@/lib/api'
 import type { PageContent } from '@/lib/types'
 
 export async function LegalPage({
@@ -31,7 +31,7 @@ export async function LegalPage({
         <article className='glass overflow-hidden rounded-[2rem] p-2 shadow-xl'>
           {page?.imageUrl ? (
             <div className='relative mx-2 mt-2 aspect-[16/6] overflow-hidden rounded-[1.5rem]'>
-              <Image src={page.imageUrl} alt={page.title} fill sizes='(max-width: 896px) 100vw, 896px' className='object-cover' />
+              <Image src={mediaUrl(page.imageUrl) ?? page.imageUrl} alt={page.title} fill sizes='(max-width: 896px) 100vw, 896px' className='object-cover' />
             </div>
           ) : null}
           <div className='p-6 sm:p-10'>

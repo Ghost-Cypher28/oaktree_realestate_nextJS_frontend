@@ -18,7 +18,7 @@ const OPTIONS = [
   { value: 'system', label: 'Device', icon: Monitor }
 ] as const
 
-export function ModeToggle({ className }: { className?: string }) {
+export function ModeToggle({ className, tone = 'default' }: { className?: string; tone?: 'default' | 'overlay' }) {
   const { theme, setTheme } = useTheme()
 
   return (
@@ -31,7 +31,10 @@ export function ModeToggle({ className }: { className?: string }) {
           aria-label='Change color theme'
           title='Change color theme'
           className={cn(
-            'glass-subtle relative size-10 rounded-xl border text-foreground hover:bg-white/70 dark:hover:bg-white/10',
+            'relative size-10 rounded-xl border transition',
+            tone === 'overlay'
+              ? 'glass-header text-white hover:bg-white/15 hover:text-white dark:hover:bg-white/15'
+              : 'glass-subtle text-foreground hover:bg-white/70 dark:hover:bg-white/10',
             className
           )}
         >

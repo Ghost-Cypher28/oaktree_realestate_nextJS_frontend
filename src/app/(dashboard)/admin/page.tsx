@@ -38,7 +38,7 @@ import {
 } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { formatDate, formatNumber, formatPrice, formatRelative } from '@/lib/format'
 import type {
   Account,
@@ -383,7 +383,7 @@ export default function AdminPage() {
                 >
                   <div className='relative h-32 w-full shrink-0 overflow-hidden rounded-xl bg-foreground/5 sm:h-16 sm:w-24'>
                     {property.image ? (
-                      <Image src={property.image} alt={property.name} fill sizes='96px' className='object-cover' />
+                      <Image src={mediaUrl(property.image) ?? property.image} alt={property.name} fill sizes='96px' className='object-cover' />
                     ) : (
                       <span className='flex size-full items-center justify-center text-muted-foreground'>
                         <ImageOff className='size-5' />
@@ -397,7 +397,7 @@ export default function AdminPage() {
                       {formatRelative(property.createdAt)}
                     </p>
                     <p className='mt-0.5 text-xs font-semibold text-primary'>
-                      {formatPrice(property.price, property.period)}
+                      {formatPrice(property.price, property.period, property.currency)}
                     </p>
                   </div>
                   <div className='flex shrink-0 items-center gap-2'>
@@ -503,7 +503,7 @@ export default function AdminPage() {
                         <div className='flex items-center gap-3'>
                           <div className='relative size-12 shrink-0 overflow-hidden rounded-xl bg-foreground/5'>
                             {property.image ? (
-                              <Image src={property.image} alt={property.name} fill sizes='48px' className='object-cover' />
+                              <Image src={mediaUrl(property.image) ?? property.image} alt={property.name} fill sizes='48px' className='object-cover' />
                             ) : (
                               <span className='flex size-full items-center justify-center text-muted-foreground'>
                                 <ImageOff className='size-4' />
@@ -519,7 +519,7 @@ export default function AdminPage() {
                         </div>
                       </td>
                       <td className='py-3 pr-3 text-xs text-muted-foreground'>{property.authorName ?? '—'}</td>
-                      <td className='py-3 pr-3 text-xs font-semibold'>{formatPrice(property.price, property.period)}</td>
+                      <td className='py-3 pr-3 text-xs font-semibold'>{formatPrice(property.price, property.period, property.currency)}</td>
                       <td className='py-3 pr-3'>
                         <StatusBadge moderation={property.moderation} published={property.published} />
                       </td>

@@ -1,9 +1,16 @@
-export function formatPrice(price: number, period?: string | null): string {
-  const formatted = new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0
-  }).format(price ?? 0)
+export function formatPrice(price: number, period?: string | null, currency?: string | null): string {
+  const code = (currency || 'USD').trim().toUpperCase() || 'USD'
+  let formatted: string
+
+  try {
+    formatted = new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: code,
+      maximumFractionDigits: 0
+    }).format(price ?? 0)
+  } catch {
+    formatted = `${code} ${formatNumber(price ?? 0)}`
+  }
 
   if (!period) return formatted
 

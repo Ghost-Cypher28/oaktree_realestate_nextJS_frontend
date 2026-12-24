@@ -872,7 +872,7 @@ function PropertyGridCard({ property, selected, busy, onToggle, onModerate, onDe
       <div className='flex flex-1 flex-col gap-2.5 p-4'>
         <div className='flex items-start justify-between gap-2'>
           <p className='font-heading text-lg leading-none font-semibold tracking-tight'>
-            {formatPrice(property.price, property.period)}
+            {formatPrice(property.price, property.period, property.currency)}
           </p>
           <span className='text-xs font-semibold text-muted-foreground'>#{property.id}</span>
         </div>
@@ -973,7 +973,7 @@ function PropertyListRow({ property, selected, busy, onToggle, onModerate, onDel
         <p className='text-xs text-muted-foreground'>{property.typeName ?? typeLabel(property.typeCode)}</p>
       </td>
       <td className='px-3 py-3 align-middle'>
-        <p className='font-heading text-sm font-semibold'>{formatPrice(property.price, property.period)}</p>
+        <p className='font-heading text-sm font-semibold'>{formatPrice(property.price, property.period, property.currency)}</p>
         <p className='text-xs text-muted-foreground'>
           {formatDate(property.createdAt)} by {property.createdBy || 'system'}
         </p>
