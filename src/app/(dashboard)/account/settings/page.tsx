@@ -18,7 +18,7 @@ import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import { AVATAR_PRESETS, glassField, glassTextarea } from '@/lib/styles'
 import type { Account, ApiMessage } from '@/lib/types'
@@ -213,7 +213,7 @@ export default function AccountSettingsPage() {
                 <div className='relative size-20 shrink-0 overflow-hidden rounded-2xl bg-primary/12'>
                   {profile.avatarUrl ? (
                     <Image
-                      src={profile.avatarUrl}
+                      src={mediaUrl(profile.avatarUrl) ?? profile.avatarUrl}
                       alt='Avatar preview'
                       fill
                       sizes='80px'

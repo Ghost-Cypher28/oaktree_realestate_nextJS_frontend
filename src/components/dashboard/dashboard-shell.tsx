@@ -9,11 +9,13 @@ import {
   Bell,
   Building2,
   ChevronDown,
+  Coins,
   CreditCard,
   Cpu,
   Database,
   FileText,
   Globe,
+  Heart,
   History,
   Images,
   KeyRound,
@@ -95,6 +97,7 @@ const ADMIN_NAV: NavEntry[] = [
     icon: Settings,
     children: [
       { href: '/admin/settings/general', label: 'General', icon: SlidersHorizontal },
+      { href: '/admin/settings/currencies', label: 'Currencies', icon: Coins },
       { href: '/admin/settings/email', label: 'Email', icon: Mail },
       { href: '/admin/settings/languages', label: 'Languages', icon: Languages },
       { href: '/admin/media', label: 'Media', icon: Images },
@@ -128,6 +131,12 @@ const ACCOUNT_NAV: NavEntry[] = [
   { href: '/account/settings', label: 'Settings', icon: Settings }
 ]
 
+const CUSTOMER_NAV: NavEntry[] = [
+  { href: '/account/dashboard', label: 'Dashboard', icon: LayoutDashboard, exact: true },
+  { href: '/wishlist', label: 'Saved Homes', icon: Heart },
+  { href: '/account/settings', label: 'Settings', icon: Settings }
+]
+
 function isGroup(entry: NavEntry): entry is NavGroup {
   return 'children' in entry
 }
@@ -148,7 +157,7 @@ function groupIsActive(pathname: string, group: NavGroup): boolean {
 const SIDEBAR_KEY = 'oaktree_sidebar_collapsed'
 
 export function DashboardShell({ children }: { children: React.ReactNode }) {
-  const { user, loading, logout, isAdmin } = useAuth()
+  const { user, loading, logout, isAdmin, isAgent } = useAuth()
   const { toast } = useToast()
   const pathname = usePathname()
   const router = useRouter()
@@ -160,8 +169,15 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
   const [query, setQuery] = useState('')
   const searchRef = useRef<HTMLInputElement>(null)
 
+  const canManageListings = isAdmin || isAgent
   const isAdminRoute = pathname.startsWith('/admin')
-  const nav = isAdmin ? ADMIN_NAV : ACCOUNT_NAV
+  const nav = isAdmin ? ADMIN_NAV : canManageListings ? ACCOUNT_NAV : CUSTOMER_NAV
+
+  useEffect(() => {
+    if (!loading && user && !canManageListings && (pathname.startsWith('/account/properties') || pathname.startsWith('/account/packages'))) {
+      router.replace('/account/dashboard')
+    }
+  }, [loading, user, canManageListings, pathname, router])
 
   useEffect(() => {
     try {
@@ -668,14 +684,16 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
               </>
             ) : null}
 
-            <Link
-              href='/account/properties/new'
-              aria-label='Add property'
-              title='Add property'
-              className='flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/35 transition hover:-translate-y-0.5 hover:bg-primary/90'
-            >
-              <PlusCircle className='size-5' />
-            </Link>
+            {canManageListings ? (
+              <Link
+                href='/account/properties/new'
+                aria-label='Add property'
+                title='Add property'
+                className='flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/35 transition hover:-translate-y-0.5 hover:bg-primary/90'
+              >
+                <PlusCircle className='size-5' />
+              </Link>
+            ) : null}
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

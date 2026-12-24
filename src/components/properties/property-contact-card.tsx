@@ -10,7 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { initials } from '@/lib/format'
 import { glassField, glassTextarea } from '@/lib/styles'
 import type { Agent, ApiMessage } from '@/lib/types'
@@ -79,7 +79,7 @@ export function PropertyContactCard({
         <>
           <div className='flex items-center gap-3.5'>
             <Avatar className='size-16 ring-3 ring-white/70 dark:ring-white/10'>
-              {agent.avatarUrl ? <AvatarImage src={agent.avatarUrl} alt={agent.name} /> : null}
+              {agent.avatarUrl ? <AvatarImage src={mediaUrl(agent.avatarUrl) ?? agent.avatarUrl} alt={agent.name} /> : null}
               <AvatarFallback className='font-heading bg-primary/15 text-lg font-bold text-primary'>
                 {initials(agent.name)}
               </AvatarFallback>

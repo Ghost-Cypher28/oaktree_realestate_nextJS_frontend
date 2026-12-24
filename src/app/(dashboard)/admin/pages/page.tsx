@@ -36,7 +36,7 @@ import { glassField, glassSelect } from '@/lib/styles'
 import type { AdminPage } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-const TEMPLATES = ['Default', 'Full width', 'Landing page']
+const TEMPLATES = ['Default', 'Full width', 'Landing page', 'Development']
 
 type StatusFilter = 'all' | 'published' | 'draft'
 type BulkAction = 'publish' | 'draft' | 'delete'

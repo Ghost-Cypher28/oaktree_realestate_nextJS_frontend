@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ArrowRight, CalendarDays } from 'lucide-react'
 
+import { mediaUrl } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import type { PostCard as PostCardType } from '@/lib/types'
 
@@ -11,7 +12,7 @@ export function PostCard({ post }: { post: PostCardType }) {
       <Link href={`/news/${post.slug}`} className='relative m-2 block aspect-[16/10] overflow-hidden rounded-[1.15rem] bg-muted'>
         {post.imageUrl ? (
           <Image
-            src={post.imageUrl}
+            src={mediaUrl(post.imageUrl) ?? post.imageUrl}
             alt={post.title}
             fill
             sizes='(max-width: 768px) 100vw, 33vw'

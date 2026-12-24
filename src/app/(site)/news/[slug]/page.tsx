@@ -9,7 +9,7 @@ import { PostCard } from '@/components/shared/post-card'
 import { ProseContent, splitParagraphs } from '@/components/shared/prose-content'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { serverGet } from '@/lib/api'
+import { mediaUrl, serverGet } from '@/lib/api'
 import { formatDate, initials } from '@/lib/format'
 import type { PostDetail } from '@/lib/types'
 
@@ -34,7 +34,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
       <section className='relative isolate overflow-hidden pt-10 pb-28 sm:pt-14 sm:pb-32'>
         <div className='pointer-events-none absolute inset-0 -z-10'>
           <div className='absolute -top-24 right-[10%] size-80 rounded-full bg-primary/15 blur-3xl' />
-          <div className='absolute top-24 left-[4%] size-56 rounded-full bg-[#4f7cf7]/10 blur-3xl' />
+          <div className='absolute top-24 left-[4%] size-56 rounded-full bg-[#3fd68f]/10 blur-3xl' />
         </div>
         <div className='mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8'>
           <nav aria-label='Breadcrumb' className='glass-subtle mx-auto inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted-foreground'>
@@ -80,7 +80,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
           <div className='mt-6 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground'>
             <span className='inline-flex items-center gap-2'>
               <Avatar className='size-7'>
-                {post.authorAvatar ? <AvatarImage src={post.authorAvatar} alt={post.authorName ?? ''} /> : null}
+                {post.authorAvatar ? <AvatarImage src={mediaUrl(post.authorAvatar) ?? post.authorAvatar} alt={post.authorName ?? ''} /> : null}
                 <AvatarFallback className='bg-primary/15 text-[0.6rem] font-bold text-primary'>
                   {initials(post.authorName)}
                 </AvatarFallback>
@@ -103,7 +103,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
         <div className='glass relative z-10 -mt-20 overflow-hidden rounded-[2rem] p-2 shadow-2xl'>
           <div className='relative aspect-[16/8] overflow-hidden rounded-[1.6rem] bg-muted'>
             {post.imageUrl ? (
-              <Image src={post.imageUrl} alt={post.title} fill priority sizes='(max-width: 1152px) 100vw, 1152px' className='object-cover' />
+              <Image src={mediaUrl(post.imageUrl) ?? post.imageUrl} alt={post.title} fill priority sizes='(max-width: 1152px) 100vw, 1152px' className='object-cover' />
             ) : null}
           </div>
         </div>
@@ -138,7 +138,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
               <p className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase'>Written by</p>
               <div className='mt-4 flex items-center gap-3'>
                 <Avatar className='size-14 ring-2 ring-white/70 dark:ring-white/10'>
-                  {post.authorAvatar ? <AvatarImage src={post.authorAvatar} alt={post.authorName ?? ''} /> : null}
+                  {post.authorAvatar ? <AvatarImage src={mediaUrl(post.authorAvatar) ?? post.authorAvatar} alt={post.authorName ?? ''} /> : null}
                   <AvatarFallback className='font-heading bg-primary/15 text-base font-bold text-primary'>
                     {initials(post.authorName)}
                   </AvatarFallback>

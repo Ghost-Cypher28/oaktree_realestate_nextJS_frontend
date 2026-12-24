@@ -10,7 +10,7 @@ import { StarPicker, StarRating } from '@/components/shared/star-rating'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { formatDate, initials } from '@/lib/format'
 import { glassSelect, glassTextarea } from '@/lib/styles'
 import type { PropertyDetail, Review } from '@/lib/types'
@@ -157,7 +157,7 @@ export function ReviewSection({ property }: { property: PropertyDetail }) {
                 <div className='flex flex-wrap items-start justify-between gap-3'>
                   <div className='flex items-center gap-3'>
                     <Avatar className='size-10'>
-                      {review.authorAvatar ? <AvatarImage src={review.authorAvatar} alt={review.authorName} /> : null}
+                      {review.authorAvatar ? <AvatarImage src={mediaUrl(review.authorAvatar) ?? review.authorAvatar} alt={review.authorName} /> : null}
                       <AvatarFallback className='bg-primary/15 text-xs font-bold text-primary'>
                         {initials(review.authorName)}
                       </AvatarFallback>

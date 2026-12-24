@@ -7,6 +7,7 @@ import { Bath, BedDouble, Heart, MapPin, Ruler, Star } from 'lucide-react'
 import { useWishlist } from '@/components/providers/wishlist-provider'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { formatPrice, initials, typeLabel } from '@/lib/format'
+import { mediaUrl } from '@/lib/api'
 import type { PropertyCard as PropertyCardType } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -15,7 +16,8 @@ const FALLBACK_IMAGE = '/images/hero/hero-01.jpg'
 export function PropertyCard({ property }: { property: PropertyCardType }) {
   const wishlist = useWishlist()
   const saved = wishlist.has(property.id)
-  const image = property.image || property.images?.[0] || FALLBACK_IMAGE
+  const image = mediaUrl(property.image || property.images?.[0]) ?? FALLBACK_IMAGE
+  const authorAvatar = mediaUrl(property.authorAvatar)
   const location = [property.cityName, property.stateAbbreviation].filter(Boolean).join(', ') || property.address || 'United States'
 
   return (
@@ -64,7 +66,7 @@ export function PropertyCard({ property }: { property: PropertyCardType }) {
         </button>
 
         <div className='glass-dark pointer-events-none absolute bottom-3 left-3 rounded-xl px-3 py-1.5 text-white'>
-          <span className='font-heading text-lg font-bold'>{formatPrice(property.price, property.period)}</span>
+          <span className='font-heading text-lg font-bold'>{formatPrice(property.price, property.period, property.currency)}</span>
         </div>
       </div>
 
@@ -97,14 +99,14 @@ export function PropertyCard({ property }: { property: PropertyCardType }) {
           </span>
           <span className='inline-flex items-center gap-1.5'>
             <Ruler className='size-4 text-primary/80' />
-            <span className='font-semibold text-foreground'>{property.square ? property.square.toLocaleString() : 0}</span> sqft
+            <span className='font-semibold text-foreground'>{property.square ? property.square.toLocaleString() : 0}</span> {property.unit || 'sq ft'}
           </span>
         </div>
 
         <div className='mt-auto flex items-center justify-between gap-3 border-t border-foreground/8 pt-4'>
           <div className='flex min-w-0 items-center gap-2'>
             <Avatar className='size-7'>
-              {property.authorAvatar ? <AvatarImage src={property.authorAvatar} alt={property.authorName ?? ''} /> : null}
+              {authorAvatar ? <AvatarImage src={authorAvatar} alt={property.authorName ?? ''} /> : null}
               <AvatarFallback className='bg-primary/15 text-[0.6rem] font-bold text-primary'>
                 {initials(property.authorName)}
               </AvatarFallback>

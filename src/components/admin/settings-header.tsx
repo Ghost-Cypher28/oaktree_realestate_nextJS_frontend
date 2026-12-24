@@ -15,6 +15,7 @@ import {
 
 export const SETTINGS_GROUPS = [
   { label: 'General', href: '/admin/settings/general' },
+  { label: 'Currencies', href: '/admin/settings/currencies' },
   { label: 'Email', href: '/admin/settings/email' },
   { label: 'Languages', href: '/admin/settings/languages' },
   { label: 'Permalink', href: '/admin/settings/permalink' },
@@ -22,7 +23,15 @@ export const SETTINGS_GROUPS = [
   { label: 'API Settings', href: '/admin/settings/api' }
 ]
 
-export function SettingsHeader({ title, description }: { title: string; description: string }) {
+export function SettingsHeader({
+  title,
+  description,
+  actions
+}: {
+  title: string
+  description: string
+  actions?: React.ReactNode
+}) {
   return (
     <>
       <PageHeader
@@ -30,21 +39,24 @@ export function SettingsHeader({ title, description }: { title: string; descript
         title={title}
         description={description}
         actions={
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant='outline' className='h-10 rounded-xl border-white/70 bg-white/60 dark:border-white/10 dark:bg-white/5'>
-                Settings
-                <ChevronDown className='size-4 opacity-60' />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align='end' className='w-48 rounded-xl'>
-              {SETTINGS_GROUPS.map((group) => (
-                <DropdownMenuItem key={group.href} asChild>
-                  <Link href={group.href}>{group.label}</Link>
-                </DropdownMenuItem>
-              ))}
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <div className='flex items-center gap-2'>
+            {actions}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant='outline' className='h-10 rounded-xl border-white/70 bg-white/60 dark:border-white/10 dark:bg-white/5'>
+                  Settings
+                  <ChevronDown className='size-4 opacity-60' />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align='end' className='w-48 rounded-xl'>
+                {SETTINGS_GROUPS.map((group) => (
+                  <DropdownMenuItem key={group.href} asChild>
+                    <Link href={group.href}>{group.label}</Link>
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
         }
       />
       <SettingsNav />

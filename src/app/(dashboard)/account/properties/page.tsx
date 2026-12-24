@@ -28,7 +28,7 @@ import {
   DialogTitle
 } from '@/components/ui/dialog'
 import { Skeleton } from '@/components/ui/skeleton'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { formatDate, formatPrice, formatRelative, typeLabel } from '@/lib/format'
 import type { PageResponse, PropertyCard } from '@/lib/types'
 
@@ -127,7 +127,7 @@ export default function AccountPropertiesPage() {
         <EmptyState
           icon={<Building2 className='size-7' />}
           title='No properties yet'
-          description='Your listings will appear here. Publish your first property — every new account includes 5 free listing credits.'
+          description='Properties published by the OakTree team will appear here.'
           action={
             <Button asChild className='h-11 rounded-xl px-5 font-semibold'>
               <Link href='/account/properties/new'>
@@ -146,7 +146,7 @@ export default function AccountPropertiesPage() {
                   <div className='relative h-40 w-full shrink-0 overflow-hidden rounded-2xl bg-foreground/5 sm:h-24 sm:w-36'>
                     {property.image ? (
                       <Image
-                        src={property.image}
+                        src={mediaUrl(property.image) ?? property.image}
                         alt={property.name}
                         fill
                         sizes='(max-width: 640px) 100vw, 144px'
@@ -181,7 +181,7 @@ export default function AccountPropertiesPage() {
                     </p>
                     <div className='mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs'>
                       <span className='font-heading text-base font-semibold text-primary'>
-                        {formatPrice(property.price, property.period)}
+                        {formatPrice(property.price, property.period, property.currency)}
                       </span>
                       <span className='inline-flex items-center gap-1 text-muted-foreground'>
                         <Star className='size-3.5 fill-amber-400 text-amber-400' />

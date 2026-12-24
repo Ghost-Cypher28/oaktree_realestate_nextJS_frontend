@@ -9,7 +9,7 @@ import { PropertyCard } from '@/components/shared/property-card'
 import { SectionHeading } from '@/components/shared/section-heading'
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { Button } from '@/components/ui/button'
-import { serverGet } from '@/lib/api'
+import { mediaUrl, serverGet } from '@/lib/api'
 import { initials } from '@/lib/format'
 import type { AgentDetail } from '@/lib/types'
 
@@ -46,9 +46,9 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ u
             <div className='glass rounded-3xl p-6'>
               <div className='flex flex-col items-center text-center'>
                 <div className='relative'>
-                  <div className='absolute -inset-2 rounded-full bg-gradient-to-br from-primary/30 to-[#4f7cf7]/10 blur-lg' />
+                  <div className='absolute -inset-2 rounded-full bg-gradient-to-br from-primary/30 to-[#3fd68f]/10 blur-lg' />
                   <Avatar className='relative size-28 shadow-xl ring-4 ring-white/70 dark:ring-white/10'>
-                    {agent.avatarUrl ? <AvatarImage src={agent.avatarUrl} alt={agent.name} className='object-cover' /> : null}
+                    {agent.avatarUrl ? <AvatarImage src={mediaUrl(agent.avatarUrl) ?? agent.avatarUrl} alt={agent.name} className='object-cover' /> : null}
                     <AvatarFallback className='font-heading bg-primary/15 text-3xl font-bold text-primary'>
                       {initials(agent.name)}
                     </AvatarFallback>

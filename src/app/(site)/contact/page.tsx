@@ -32,7 +32,7 @@ export default async function ContactPage() {
       <PageHero
         eyebrow='Contact'
         title='We would love to hear from you'
-        description='Questions about a listing, selling your home or joining as an agent? Reach out and a real person will reply.'
+        description='Questions about buying, renting or selling a home? Reach out and a real person from our team will reply.'
         crumbs={[{ label: 'Contact' }]}
       />
 

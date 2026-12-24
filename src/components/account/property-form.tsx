@@ -37,6 +37,7 @@ import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { PROPERTY_LABELS, SAMPLE_GALLERY, glassField, glassSelect, glassTextarea } from '@/lib/styles'
 import type {
   Category,
+  Currency,
   Feature,
   LocationTree,
   MediaFile,
@@ -66,6 +67,7 @@ interface FormState {
   address: string
   location: string
   price: string
+  currency: string
   period: string
   bedrooms: string
   bathrooms: string
@@ -97,6 +99,7 @@ const EMPTY_FORM: FormState = {
   address: '',
   location: '',
   price: '',
+  currency: 'USD',
   period: 'month',
   bedrooms: '',
   bathrooms: '',
@@ -168,6 +171,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
   const [types, setTypes] = useState<PropertyType[]>([])
   const [categories, setCategories] = useState<Category[]>([])
   const [features, setFeatures] = useState<Feature[]>([])
+  const [currencies, setCurrencies] = useState<Currency[]>([])
   const [tree, setTree] = useState<LocationTree | null>(null)
   const [imageInput, setImageInput] = useState('')
   const [loading, setLoading] = useState(true)
@@ -187,11 +191,12 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
     setLoadError(null)
 
     try {
-      const [typeList, categoryList, featureList, locationTree, detail] = await Promise.all([
+      const [typeList, categoryList, featureList, locationTree, currencyList, detail] = await Promise.all([
         apiFetch<PropertyType[]>('/api/property-types'),
         apiFetch<Category[]>('/api/categories'),
         apiFetch<Feature[]>('/api/features'),
         apiFetch<LocationTree>('/api/locations/tree'),
+        apiFetch<Currency[]>('/api/currencies', { cache: 'no-store' }).catch(() => [] as Currency[]),
         isEdit ? apiFetch<PropertyDetail>(`/api/account/properties/${propertyId}`, { cache: 'no-store' }) : Promise.resolve(null)
       ])
 
@@ -199,6 +204,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
       setCategories(categoryList ?? [])
       setFeatures(featureList ?? [])
       setTree(locationTree ?? null)
+      setCurrencies(currencyList ?? [])
 
       if (detail) {
         let countryId = detail.city?.countryId ? String(detail.city.countryId) : ''
@@ -226,6 +232,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
           address: detail.address ?? '',
           location: detail.location ?? '',
           price: detail.price !== undefined && detail.price !== null ? String(detail.price) : '',
+          currency: detail.currency || 'USD',
           period: detail.period || 'month',
           bedrooms: detail.bedrooms !== undefined && detail.bedrooms !== null ? String(detail.bedrooms) : '',
           bathrooms: detail.bathrooms !== undefined && detail.bathrooms !== null ? String(detail.bathrooms) : '',
@@ -243,6 +250,12 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
           featureSlugs: (detail.features ?? []).map((feature) => feature.slug),
           images: detail.images ?? []
         })
+      } else {
+        const defaultCurrency =
+          (currencyList ?? []).find((currency) => currency.defaultCurrency)?.code ||
+          (currencyList ?? [])[0]?.code ||
+          'USD'
+        setForm({ ...EMPTY_FORM, currency: defaultCurrency })
       }
     } catch (err) {
       setLoadError(getApiErrorMessage(err))
@@ -266,6 +279,11 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
     () => formStates.find((state) => String(state.id) === form.stateId)?.cities ?? [],
     [formStates, form.stateId]
   )
+  const currencyOptions = useMemo(() => {
+    const codes = currencies.map((currency) => currency.code)
+    if (form.currency && !codes.includes(form.currency)) codes.push(form.currency)
+    return codes.length ? codes : ['USD']
+  }, [currencies, form.currency])
 
   function handleCountryChange(value: string) {
     setForm((prev) => ({ ...prev, countryId: value, stateId: '', cityId: '' }))
@@ -385,6 +403,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
       address: form.address.trim(),
       location: form.location.trim() || undefined,
       price,
+      currency: form.currency,
       period: isRent ? form.period || 'month' : undefined,
       bedrooms: toOptionalInt(form.bedrooms),
       bathrooms: toOptionalInt(form.bathrooms),
@@ -717,7 +736,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
       <SectionCard title='Pricing & property details' description='Buyers filter by price, size and room count.'>
         <div className='grid gap-4 sm:grid-cols-2 lg:grid-cols-4'>
           <div>
-            <FieldLabel htmlFor='prop-price'>Price (USD)</FieldLabel>
+            <FieldLabel htmlFor='prop-price'>Price ({form.currency})</FieldLabel>
             <Input
               id='prop-price'
               type='number'
@@ -729,6 +748,21 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
               placeholder='589000'
               className={glassField}
             />
+          </div>
+          <div>
+            <FieldLabel htmlFor='prop-currency'>Currency</FieldLabel>
+            <select
+              id='prop-currency'
+              value={form.currency}
+              onChange={(event) => update('currency', event.target.value)}
+              className={glassSelect}
+            >
+              {currencyOptions.map((currency) => (
+                <option key={currency} value={currency}>
+                  {currency}
+                </option>
+              ))}
+            </select>
           </div>
           {isRent ? (
             <div>
@@ -987,7 +1021,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
                   className='object-cover'
                 />
                 {index === 0 ? (
-                  <span className='absolute top-2 left-2 rounded-full bg-[#0b1020]/70 px-2 py-0.5 text-[0.6rem] font-bold tracking-wider text-white uppercase backdrop-blur'>
+                  <span className='absolute top-2 left-2 rounded-full bg-[#04180f]/70 px-2 py-0.5 text-[0.6rem] font-bold tracking-wider text-white uppercase backdrop-blur'>
                     Cover
                   </span>
                 ) : null}
@@ -995,7 +1029,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
                   type='button'
                   onClick={() => removeImage(src)}
                   aria-label={`Remove image ${index + 1}`}
-                  className='absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-[#0b1020]/70 text-white backdrop-blur transition hover:bg-rose-600'
+                  className='absolute top-2 right-2 flex size-7 items-center justify-center rounded-full bg-[#04180f]/70 text-white backdrop-blur transition hover:bg-rose-600'
                 >
                   <X className='size-3.5' />
                 </button>

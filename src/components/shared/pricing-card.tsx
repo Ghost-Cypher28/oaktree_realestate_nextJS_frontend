@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Check, Sparkles } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import { formatNumber } from '@/lib/format'
+import { formatPrice } from '@/lib/format'
 import type { PackagePlan } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
@@ -17,13 +17,13 @@ export function PricingCard({
   ctaLabel?: string
   action?: React.ReactNode
 }) {
-  const price = plan.price === 0 ? 'Free' : `$${formatNumber(plan.price)}`
+  const price = plan.price === 0 ? 'Free' : formatPrice(plan.price, null, plan.currency)
 
   return (
     <article
       className={cn(
         'glass glass-hover relative flex h-full flex-col overflow-hidden rounded-3xl p-7',
-        plan.featured && 'border-primary/40 ring-2 ring-primary/25 dark:border-[#8aa8ff]/30'
+        plan.featured && 'border-primary/40 ring-2 ring-primary/25 dark:border-[#7fe0aa]/30'
       )}
     >
       {plan.featured ? (

@@ -253,7 +253,7 @@ export default function AccountPackagesPage() {
               </div>
               <div className='flex items-center justify-between border-t border-foreground/8 pt-3'>
                 <span className='text-muted-foreground'>Total due today</span>
-                <span className='font-heading text-xl font-semibold'>{formatPrice(selected.price)}</span>
+                <span className='font-heading text-xl font-semibold'>{formatPrice(selected.price, null, selected.currency)}</span>
               </div>
               <p className='flex items-center gap-1.5 text-xs text-muted-foreground'>
                 <ShieldCheck className='size-3.5' />

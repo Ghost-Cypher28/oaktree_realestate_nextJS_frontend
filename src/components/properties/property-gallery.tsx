@@ -5,12 +5,13 @@ import Image from 'next/image'
 import { ChevronLeft, ChevronRight, Images, X } from 'lucide-react'
 
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog'
+import { mediaUrl } from '@/lib/api'
 import { cn } from '@/lib/utils'
 
 const FALLBACK = '/images/hero/hero-01.jpg'
 
 export function PropertyGallery({ images, name }: { images: string[]; name: string }) {
-  const photos = images && images.length > 0 ? images : [FALLBACK]
+  const photos = (images && images.length > 0 ? images : [FALLBACK]).map((image) => mediaUrl(image) ?? image)
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
 
@@ -57,7 +58,7 @@ export function PropertyGallery({ images, name }: { images: string[]; name: stri
             sizes='(max-width: 1024px) 100vw, 60vw'
             className='object-cover transition duration-700 group-hover:scale-[1.03]'
           />
-          <span className='absolute inset-0 bg-gradient-to-t from-[#0b1226]/50 via-transparent to-transparent' />
+          <span className='absolute inset-0 bg-gradient-to-t from-[#04180f]/50 via-transparent to-transparent' />
           <span className='glass-dark absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-xs font-semibold text-white'>
             <Images className='size-4' />
             {photos.length} {photos.length === 1 ? 'photo' : 'photos'}
@@ -92,7 +93,7 @@ export function PropertyGallery({ images, name }: { images: string[]; name: stri
                     className='object-cover transition duration-700 group-hover:scale-[1.06]'
                   />
                   {showExtra ? (
-                    <span className='absolute inset-0 flex items-center justify-center bg-[#0b1226]/55 text-lg font-bold text-white backdrop-blur-[2px]'>
+                    <span className='absolute inset-0 flex items-center justify-center bg-[#04180f]/55 text-lg font-bold text-white backdrop-blur-[2px]'>
                       +{extraCount}
                     </span>
                   ) : null}

@@ -24,7 +24,7 @@ import { glassField, glassSelect, glassTextarea } from '@/lib/styles'
 import type { AdminPage, MediaFile, PageUpsertPayload } from '@/lib/types'
 import { cn } from '@/lib/utils'
 
-const TEMPLATES = ['Default', 'Full width', 'Landing page'] as const
+const TEMPLATES = ['Default', 'Full width', 'Landing page', 'Development'] as const
 
 function slugify(value: string): string {
   return value
@@ -277,6 +277,9 @@ export function PageForm({ pageId }: { pageId?: number }) {
                   </option>
                 ))}
               </select>
+              <p className='text-xs text-muted-foreground'>
+                Choose <strong className='font-semibold'>Development</strong> to show this page under the public Our Development menu.
+              </p>
             </div>
             <div className='rounded-2xl border border-white/60 bg-white/45 p-3.5 dark:border-white/10 dark:bg-white/5'>
               <Toggle

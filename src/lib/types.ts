@@ -101,6 +101,7 @@ export interface PropertyCard {
   image?: string | null
   images?: string[]
   price: number
+  currency?: string | null
   period?: string | null
   label?: string | null
   typeName?: string | null
@@ -123,6 +124,7 @@ export interface PropertyCard {
   bathrooms?: number | null
   floors?: number | null
   square?: number | null
+  unit?: string | null
   yearBuilt?: number | null
   rating?: number | null
   reviewCount: number
@@ -268,6 +270,7 @@ export interface PropertyDetail {
   space?: string | null
   images: string[]
   price: number
+  currency?: string | null
   period?: string | null
   label?: string | null
   location?: string | null
@@ -279,6 +282,7 @@ export interface PropertyDetail {
   bathrooms?: number | null
   floors?: number | null
   square?: number | null
+  unit?: string | null
   yearBuilt?: number | null
   latitude?: number | null
   longitude?: number | null
@@ -298,6 +302,27 @@ export interface PropertyDetail {
   updatedAt?: string | null
   createdBy?: string | null
   updatedBy?: string | null
+}
+
+export interface Currency extends AuditMeta {
+  id: number
+  code: string
+  symbol: string
+  prefixSymbol: boolean
+  decimals: number
+  sortOrder: number
+  defaultCurrency: boolean
+  exchangeRate: number
+}
+
+export interface CurrencyPayload {
+  code: string
+  symbol: string
+  prefixSymbol?: boolean
+  decimals?: number
+  sortOrder?: number
+  defaultCurrency?: boolean
+  exchangeRate?: number
 }
 
 export interface PackagePlan {
@@ -358,6 +383,14 @@ export interface PageContent {
   title: string
   description?: string | null
   content?: string | null
+  imageUrl?: string | null
+  template?: string | null
+}
+
+export interface DevelopmentPage {
+  slug: string
+  title: string
+  description?: string | null
   imageUrl?: string | null
 }
 
@@ -607,6 +640,7 @@ export interface PropertyPayload {
   address: string
   location?: string
   price: number
+  currency?: string
   period?: string
   bedrooms?: number
   bathrooms?: number

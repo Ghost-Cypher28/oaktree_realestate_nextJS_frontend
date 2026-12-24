@@ -32,7 +32,7 @@ export function Logo({
               light ? 'text-white' : 'text-foreground'
             )}
           >
-            Oak<span className='text-[#00A759] dark:text-[#2fd58a]'>Tree</span>
+            Oak<span className={light ? 'text-[#5fe6a1]' : 'text-[#00A759] dark:text-[#2fd58a]'}>Tree</span>
           </span>
           <span
             className={cn(

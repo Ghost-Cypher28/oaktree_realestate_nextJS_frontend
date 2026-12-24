@@ -5,6 +5,7 @@ import { ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
 import { StarRating } from '@/components/shared/star-rating'
+import { mediaUrl } from '@/lib/api'
 import { initials } from '@/lib/format'
 import type { Testimonial } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -34,10 +35,10 @@ export function TestimonialsShowcase({ testimonials }: { testimonials: Testimoni
         <Quote className='absolute -top-2 right-6 size-28 text-primary/10' />
         <div className='grid gap-6 sm:grid-cols-[auto_1fr] sm:items-start'>
           <div className='relative mx-auto sm:mx-0'>
-            <div className='absolute -inset-1.5 rounded-3xl bg-gradient-to-br from-primary/35 to-[#4f7cf7]/10 blur-md' />
+            <div className='absolute -inset-1.5 rounded-3xl bg-gradient-to-br from-primary/35 to-[#3fd68f]/10 blur-md' />
             <Avatar className='relative size-24 rounded-3xl shadow-xl ring-4 ring-white/70 dark:ring-white/10'>
               {active.avatarUrl ? (
-                <AvatarImage src={active.avatarUrl} alt={active.name} className='rounded-3xl object-cover' />
+                <AvatarImage src={mediaUrl(active.avatarUrl) ?? active.avatarUrl} alt={active.name} className='rounded-3xl object-cover' />
               ) : null}
               <AvatarFallback className='font-heading rounded-3xl bg-primary/15 text-2xl font-bold text-primary'>
                 {initials(active.name)}
