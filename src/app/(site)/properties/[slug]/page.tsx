@@ -164,7 +164,7 @@ export default async function PropertyDetailPage({ params }: Props) {
             <section className='glass rounded-3xl p-6 sm:p-8'>
               <div className='flex flex-wrap items-end justify-between gap-4'>
                 <div>
-                  <p className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+                  <p className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
                     Asking price
                   </p>
                   <p className='font-heading mt-1 text-3xl font-bold tracking-tight sm:text-4xl'>
@@ -181,7 +181,7 @@ export default async function PropertyDetailPage({ params }: Props) {
 
                   return (
                     <div key={spec.label} className='glass-subtle flex items-center gap-3 rounded-2xl border px-3.5 py-3 dark:border-white/10'>
-                      <span className='flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary dark:bg-primary/25 dark:text-[#a9bcff]'>
+                      <span className='flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-primary dark:bg-primary/25'>
                         <Icon className='size-[1.1rem]' />
                       </span>
                       <div className='min-w-0'>
@@ -217,7 +217,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                         key={feature.id}
                         className='glass-subtle flex items-center gap-2.5 rounded-xl border px-3.5 py-3 text-sm font-medium dark:border-white/10'
                       >
-                        <span className='flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary dark:bg-primary/25 dark:text-[#a9bcff]'>
+                        <span className='flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/12 text-primary dark:bg-primary/25'>
                           <FeatureIcon slug={feature.slug} className='size-4' />
                         </span>
                         {feature.name}
@@ -261,7 +261,7 @@ export default async function PropertyDetailPage({ params }: Props) {
                 {property.city ? (
                   <Link
                     href={`/properties?city=${property.city.slug}`}
-                    className='text-sm font-semibold text-primary underline-offset-4 hover:underline dark:text-[#a9bcff]'
+                    className='text-sm font-semibold text-primary underline-offset-4 hover:underline'
                   >
                     More in {property.city.name}
                   </Link>
@@ -295,7 +295,7 @@ export default async function PropertyDetailPage({ params }: Props) {
               action={
                 <Link
                   href='/properties'
-                  className='text-sm font-semibold text-primary underline-offset-4 hover:underline dark:text-[#a9bcff]'
+                  className='text-sm font-semibold text-primary underline-offset-4 hover:underline'
                 >
                   Browse all properties
                 </Link>

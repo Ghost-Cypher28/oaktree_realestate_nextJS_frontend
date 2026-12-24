@@ -63,7 +63,7 @@ export function ReviewSection({ property }: { property: PropertyDetail }) {
     <section id='reviews' className='glass rounded-3xl p-6 sm:p-8'>
       <div className='flex flex-wrap items-center justify-between gap-5'>
         <div>
-          <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+          <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
             Guest reviews
           </span>
           <h2 className='font-heading mt-1.5 text-2xl font-semibold'>What people are saying</h2>

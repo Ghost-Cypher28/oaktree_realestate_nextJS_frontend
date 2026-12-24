@@ -200,7 +200,7 @@ export default async function HomePage() {
 
             return (
               <div key={stat.label} className='flex items-start gap-3.5'>
-                <span className='flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary dark:bg-primary/25 dark:text-[#a9bcff]'>
+                <span className='flex size-11 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary dark:bg-primary/25'>
                   <Icon className='size-5' />
                 </span>
                 <div>
@@ -237,7 +237,7 @@ export default async function HomePage() {
                 href={`/properties?category=${category.slug}`}
                 className='glass glass-hover flex flex-col items-center gap-2.5 rounded-2xl px-3 py-5 text-center'
               >
-                <span className='flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary/20 dark:bg-primary/20 dark:text-[#a9bcff]'>
+                <span className='flex size-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition group-hover:bg-primary/20 dark:bg-primary/20'>
                   <CategoryIcon slug={category.slug} className='size-5.5' />
                 </span>
                 <span className='text-sm font-semibold'>{category.name}</span>
@@ -259,7 +259,7 @@ export default async function HomePage() {
               <div className='absolute -top-12 -right-10 size-44 rounded-full bg-primary/20 blur-2xl transition group-hover:scale-125' />
               <div className='relative flex items-center justify-between gap-4'>
                 <div>
-                  <span className='inline-flex items-center gap-2 rounded-full bg-primary/12 px-3 py-1 text-[0.68rem] font-bold tracking-wider text-primary uppercase dark:bg-primary/25 dark:text-[#a9bcff]'>
+                  <span className='inline-flex items-center gap-2 rounded-full bg-primary/12 px-3 py-1 text-[0.68rem] font-bold tracking-wider text-primary uppercase dark:bg-primary/25'>
                     <Tag className='size-3.5' />
                     For sale
                   </span>

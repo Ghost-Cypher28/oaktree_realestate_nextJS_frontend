@@ -55,7 +55,7 @@ export default async function AgentProfilePage({ params }: { params: Promise<{ u
                   </Avatar>
                 </div>
                 <h2 className='font-heading mt-4 text-2xl font-semibold'>{agent.name}</h2>
-                <p className='text-xs font-bold tracking-[0.16em] text-primary uppercase dark:text-[#a9bcff]'>
+                <p className='text-xs font-bold tracking-[0.16em] text-primary uppercase'>
                   OakTree real estate agent
                 </p>
                 <div className='mt-3 flex flex-wrap items-center justify-center gap-2 text-xs'>

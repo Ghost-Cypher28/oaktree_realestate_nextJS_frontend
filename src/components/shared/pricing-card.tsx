@@ -65,7 +65,7 @@ export function PricingCard({
       <ul className='relative mt-7 flex-1 space-y-3 text-sm'>
         {plan.features.map((feature, index) => (
           <li key={index} className='flex items-start gap-2.5'>
-            <span className='mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary dark:bg-primary/25 dark:text-[#a9bcff]'>
+            <span className='mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary/12 text-primary dark:bg-primary/25'>
               <Check className='size-3.5' />
             </span>
             <span className='text-foreground/85'>{feature}</span>

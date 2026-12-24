@@ -53,7 +53,7 @@ export function PageHero({
         ) : null}
 
         {eyebrow ? (
-          <span className='glass-subtle mt-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+          <span className='glass-subtle mt-6 inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
             <span className='size-1.5 rounded-full bg-primary shadow-[0_0_10px_2px] shadow-primary/50' />
             {eyebrow}
           </span>

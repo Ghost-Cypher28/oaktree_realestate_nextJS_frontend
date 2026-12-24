@@ -85,6 +85,10 @@ export function PropertyBrowser({ filters, result, types, categories, features, 
       const match = categories.find((item) => item.slug === filters.category)
       list.push({ label: match?.name ?? filters.category, onRemove: () => removeFilter({ category: '' }) })
     }
+    if (filters.country) {
+      const match = cities.find((item) => item.countryCode === filters.country)
+      list.push({ label: match?.countryName ?? filters.country, onRemove: () => removeFilter({ country: '' }) })
+    }
     if (filters.city) {
       const match = cities.find((item) => item.slug === filters.city)
       list.push({ label: match ? `${match.name}${match.stateAbbreviation ? `, ${match.stateAbbreviation}` : ''}` : filters.city, onRemove: () => removeFilter({ city: '' }) })
@@ -214,7 +218,7 @@ export function PropertyBrowser({ filters, result, types, categories, features, 
             <button
               type='button'
               onClick={resetAll}
-              className='ml-1 text-xs font-semibold text-primary underline-offset-4 hover:underline dark:text-[#a9bcff]'
+              className='ml-1 text-xs font-semibold text-primary underline-offset-4 hover:underline'
             >
               Clear all
             </button>
@@ -345,6 +349,18 @@ function FilterPanel({
     ...types.map((type) => ({ value: type.code, label: type.code === 'rent' ? 'For Rent' : 'For Sale' }))
   ]
 
+  const countryOptions = Array.from(
+    new Map(
+      cities
+        .filter((city) => city.countryCode)
+        .map((city) => [
+          city.countryCode as string,
+          { code: city.countryCode as string, name: city.countryName || (city.countryCode as string) }
+        ])
+    ).values()
+  )
+  const cityOptions = draft.country ? cities.filter((city) => city.countryCode === draft.country) : cities
+
   const pill = (active: boolean) =>
     cn(
       'rounded-lg border px-3 py-1.5 text-xs font-semibold transition',
@@ -368,7 +384,7 @@ function FilterPanel({
           Refine search
         </h2>
         {activeCount > 0 ? (
-          <span className='rounded-full bg-primary/12 px-2.5 py-0.5 text-[0.68rem] font-bold text-primary dark:bg-primary/25 dark:text-[#a9bcff]'>
+          <span className='rounded-full bg-primary/12 px-2.5 py-0.5 text-[0.68rem] font-bold text-primary dark:bg-primary/25'>
             {activeCount} active
           </span>
         ) : null}
@@ -426,6 +442,31 @@ function FilterPanel({
           </select>
         </div>
         <div>
+          <label htmlFor={`${formId}-country`} className='mb-1.5 block text-[0.7rem] font-bold tracking-wider text-muted-foreground uppercase'>
+            Country
+          </label>
+          <select
+            id={`${formId}-country`}
+            value={draft.country}
+            onChange={(event) => {
+              const country = event.target.value
+              setDraft((prev) => {
+                const selectedCity = cities.find((city) => city.slug === prev.city)
+                const keepCity = !country || selectedCity?.countryCode === country
+                return { ...prev, country, city: keepCity ? prev.city : '' }
+              })
+            }}
+            className={glassSelect}
+          >
+            <option value=''>Any country</option>
+            {countryOptions.map((country) => (
+              <option key={country.code} value={country.code}>
+                {country.name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div>
           <label htmlFor={`${formId}-city`} className='mb-1.5 block text-[0.7rem] font-bold tracking-wider text-muted-foreground uppercase'>
             City
           </label>
@@ -436,7 +477,7 @@ function FilterPanel({
             className={glassSelect}
           >
             <option value=''>Any city</option>
-            {cities.map((city) => (
+            {cityOptions.map((city) => (
               <option key={city.id} value={city.slug}>
                 {city.name}
                 {city.stateAbbreviation ? `, ${city.stateAbbreviation}` : ''} ({city.propertiesCount})

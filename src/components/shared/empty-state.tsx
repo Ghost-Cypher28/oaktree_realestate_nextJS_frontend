@@ -16,7 +16,7 @@ export function EmptyState({
   return (
     <div className={cn('glass flex flex-col items-center justify-center rounded-3xl px-6 py-16 text-center', className)}>
       {icon ? (
-        <div className='mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:bg-primary/20 dark:text-[#a9bcff]'>
+        <div className='mb-5 flex size-16 items-center justify-center rounded-2xl bg-primary/10 text-primary dark:bg-primary/20'>
           {icon}
         </div>
       ) : null}
