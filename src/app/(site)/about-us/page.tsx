@@ -76,7 +76,7 @@ export default async function AboutPage() {
               </div>
             </div>
             <div className='glass-strong animate-float absolute -right-3 -bottom-6 hidden w-56 rounded-2xl p-4 sm:block lg:-right-8'>
-              <div className='flex items-center gap-2 text-xs font-bold tracking-wider text-primary uppercase dark:text-[#a9bcff]'>
+              <div className='flex items-center gap-2 text-xs font-bold tracking-wider text-primary uppercase'>
                 <Sparkles className='size-3.5' />
                 Since day one
               </div>
@@ -86,7 +86,7 @@ export default async function AboutPage() {
           </div>
 
           <div>
-            <span className='glass-subtle inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+            <span className='glass-subtle inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
               <span className='size-1.5 rounded-full bg-primary' />
               Who we are
             </span>

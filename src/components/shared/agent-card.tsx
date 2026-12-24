@@ -26,7 +26,7 @@ export function AgentCard({ agent }: { agent: Agent }) {
       </div>
 
       <h3 className='font-heading mt-5 text-xl font-semibold tracking-tight'>{agent.name}</h3>
-      <p className='mt-1 text-xs font-semibold tracking-[0.16em] text-primary uppercase dark:text-[#a9bcff]'>
+      <p className='mt-1 text-xs font-semibold tracking-[0.16em] text-primary uppercase'>
         Real estate consultant
       </p>
 

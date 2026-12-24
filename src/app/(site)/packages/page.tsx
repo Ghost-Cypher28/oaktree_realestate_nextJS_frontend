@@ -62,7 +62,7 @@ export default async function PackagesPage() {
           <div className='glass relative overflow-hidden rounded-[2rem] p-8 sm:p-10'>
             <div className='pointer-events-none absolute -top-20 -right-16 size-64 rounded-full bg-primary/20 blur-3xl' />
             <div className='relative'>
-              <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+              <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
                 How credits work
               </span>
               <h2 className='font-heading mt-2 text-2xl font-semibold sm:text-3xl'>From credit pack to live listing in minutes</h2>

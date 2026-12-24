@@ -6,6 +6,7 @@ export interface PropertyFiltersState {
   category: string
   city: string
   state: string
+  country: string
   minPrice: string
   maxPrice: string
   bedrooms: string
@@ -25,6 +26,7 @@ export const DEFAULT_FILTERS: PropertyFiltersState = {
   category: '',
   city: '',
   state: '',
+  country: '',
   minPrice: '',
   maxPrice: '',
   bedrooms: '',
@@ -73,6 +75,7 @@ export function parseSearchParams(sp: SearchParamsInput): PropertyFiltersState {
     category: first(sp.category),
     city: first(sp.city),
     state: first(sp.state),
+    country: first(sp.country),
     minPrice: first(sp.minPrice),
     maxPrice: first(sp.maxPrice),
     bedrooms: first(sp.bedrooms),
@@ -94,6 +97,7 @@ export function filtersToQuery(filters: PropertyFiltersState): string {
     category: filters.category || undefined,
     city: filters.city || undefined,
     state: filters.state || undefined,
+    country: filters.country || undefined,
     minPrice: filters.minPrice || undefined,
     maxPrice: filters.maxPrice || undefined,
     bedrooms: filters.bedrooms || undefined,
@@ -115,6 +119,7 @@ export function filtersToApiQuery(filters: PropertyFiltersState): string {
     category: filters.category || undefined,
     city: filters.city || undefined,
     state: filters.state || undefined,
+    country: filters.country || undefined,
     minPrice: filters.minPrice || undefined,
     maxPrice: filters.maxPrice || undefined,
     bedrooms: filters.bedrooms || undefined,
@@ -137,6 +142,7 @@ export function countActiveFilters(filters: PropertyFiltersState): number {
   if (filters.category) count++
   if (filters.city) count++
   if (filters.state) count++
+  if (filters.country) count++
   if (filters.minPrice) count++
   if (filters.maxPrice) count++
   if (filters.bedrooms) count++

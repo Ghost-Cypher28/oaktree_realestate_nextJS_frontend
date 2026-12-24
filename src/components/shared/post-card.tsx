@@ -44,7 +44,7 @@ export function PostCard({ post }: { post: PostCardType }) {
         <p className='mt-2.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground'>{post.description}</p>
         <Link
           href={`/news/${post.slug}`}
-          className='mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary transition group-hover:gap-2.5 dark:text-[#a9bcff]'
+          className='mt-auto inline-flex items-center gap-1.5 pt-5 text-sm font-semibold text-primary transition group-hover:gap-2.5'
         >
           Read article
           <ArrowRight className='size-4' />

@@ -71,7 +71,7 @@ export function RegisterForm({ next }: { next?: string }) {
 
   return (
     <div>
-      <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+      <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
         Join OakTree
       </span>
       <h1 className='font-heading mt-2 text-3xl font-semibold tracking-tight'>Create your agent account</h1>
@@ -240,7 +240,7 @@ export function RegisterForm({ next }: { next?: string }) {
         Already have an account?{' '}
         <Link
           href={next ? `/login?next=${encodeURIComponent(next)}` : '/login'}
-          className='font-semibold text-primary underline-offset-4 hover:underline dark:text-[#a9bcff]'
+          className='font-semibold text-primary underline-offset-4 hover:underline'
         >
           Sign in
         </Link>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -8,25 +8,38 @@ import {
   AlertCircle,
   ArrowLeft,
   Check,
+  FolderOpen,
   ImagePlus,
   Info,
+  Loader2,
   Plus,
   Save,
   Sparkles,
+  Upload,
   X
 } from 'lucide-react'
 
+import { formatBytes } from '@/components/dashboard/ui'
 import { useAuth } from '@/components/providers/auth-provider'
 import { useToast } from '@/components/providers/toast-provider'
 import { Button } from '@/components/ui/button'
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle
+} from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Skeleton } from '@/components/ui/skeleton'
-import { apiFetch, getApiErrorMessage } from '@/lib/api'
+import { apiFetch, getApiErrorMessage, mediaUrl } from '@/lib/api'
 import { PROPERTY_LABELS, SAMPLE_GALLERY, glassField, glassSelect, glassTextarea } from '@/lib/styles'
 import type {
   Category,
   Feature,
   LocationTree,
+  MediaFile,
   PropertyDetail,
   PropertyPayload,
   PropertyType
@@ -47,6 +60,8 @@ interface FormState {
   space: string
   categoryId: string
   typeId: string
+  countryId: string
+  stateId: string
   cityId: string
   address: string
   location: string
@@ -76,6 +91,8 @@ const EMPTY_FORM: FormState = {
   space: '',
   categoryId: '',
   typeId: '',
+  countryId: '',
+  stateId: '',
   cityId: '',
   address: '',
   location: '',
@@ -158,6 +175,12 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
   const [saving, setSaving] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   const [showSamples, setShowSamples] = useState(false)
+  const [uploading, setUploading] = useState(false)
+  const [libraryOpen, setLibraryOpen] = useState(false)
+  const [libraryFiles, setLibraryFiles] = useState<MediaFile[]>([])
+  const [libraryLoading, setLibraryLoading] = useState(false)
+  const [libraryError, setLibraryError] = useState<string | null>(null)
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
   const load = useCallback(async () => {
     setLoading(true)
@@ -178,6 +201,18 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
       setTree(locationTree ?? null)
 
       if (detail) {
+        let countryId = detail.city?.countryId ? String(detail.city.countryId) : ''
+        let stateId = detail.city?.stateId ? String(detail.city.stateId) : ''
+        if ((!countryId || !stateId) && locationTree && detail.city?.id) {
+          for (const country of locationTree.countries) {
+            for (const state of country.states) {
+              if (state.cities.some((city) => city.id === detail.city?.id)) {
+                countryId = countryId || String(country.id)
+                stateId = stateId || String(state.id)
+              }
+            }
+          }
+        }
         setForm({
           name: detail.name ?? '',
           description: detail.description ?? '',
@@ -185,6 +220,8 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
           space: detail.space ?? '',
           categoryId: detail.category?.id ? String(detail.category.id) : '',
           typeId: detail.type?.id ? String(detail.type.id) : '',
+          countryId,
+          stateId,
           cityId: detail.city?.id ? String(detail.city.id) : '',
           address: detail.address ?? '',
           location: detail.location ?? '',
@@ -221,6 +258,23 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
   const selectedType = useMemo(() => types.find((type) => String(type.id) === form.typeId), [types, form.typeId])
   const isRent = selectedType?.code === 'rent' || selectedType?.slug === 'rent'
 
+  const formStates = useMemo(
+    () => tree?.countries.find((country) => String(country.id) === form.countryId)?.states ?? [],
+    [tree, form.countryId]
+  )
+  const formCities = useMemo(
+    () => formStates.find((state) => String(state.id) === form.stateId)?.cities ?? [],
+    [formStates, form.stateId]
+  )
+
+  function handleCountryChange(value: string) {
+    setForm((prev) => ({ ...prev, countryId: value, stateId: '', cityId: '' }))
+  }
+
+  function handleStateChange(value: string) {
+    setForm((prev) => ({ ...prev, stateId: value, cityId: '' }))
+  }
+
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setForm((prev) => ({ ...prev, [key]: value }))
   }
@@ -243,9 +297,18 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
   }
 
   function addImage(url: string) {
-    const trimmed = url.trim()
-    if (!trimmed) return
-    setForm((prev) => (prev.images.includes(trimmed) ? prev : { ...prev, images: [...prev.images, trimmed] }))
+    addImages([url])
+  }
+
+  function addImages(urls: string[]) {
+    setForm((prev) => {
+      const next = [...prev.images]
+      for (const raw of urls) {
+        const trimmed = raw.trim()
+        if (trimmed && !next.includes(trimmed)) next.push(trimmed)
+      }
+      return next.length === prev.images.length ? prev : { ...prev, images: next }
+    })
   }
 
   function removeImage(url: string) {
@@ -258,12 +321,48 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
     setImageInput('')
   }
 
+  async function uploadImages(fileList: FileList | null) {
+    const files = Array.from(fileList ?? []).filter((file) => file.type.startsWith('image/'))
+    if (files.length === 0) {
+      toast('Choose one or more image files to upload.', 'error')
+      return
+    }
+    setUploading(true)
+    try {
+      const body = new FormData()
+      for (const file of files) body.append('files', file)
+      const uploaded = await apiFetch<MediaFile[]>('/api/media/upload', { method: 'POST', body })
+      const urls = (uploaded ?? []).map((file) => mediaUrl(file.url)).filter((url): url is string => Boolean(url))
+      addImages(urls)
+      toast(`${urls.length} image${urls.length === 1 ? '' : 's'} uploaded and added to the gallery.`)
+    } catch (err) {
+      toast(getApiErrorMessage(err), 'error')
+    } finally {
+      setUploading(false)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+    }
+  }
+
+  async function openLibrary() {
+    setLibraryOpen(true)
+    setLibraryLoading(true)
+    setLibraryError(null)
+    try {
+      const files = await apiFetch<MediaFile[]>('/api/media/files?type=image', { cache: 'no-store' })
+      setLibraryFiles(files ?? [])
+    } catch (err) {
+      setLibraryError(getApiErrorMessage(err))
+    } finally {
+      setLibraryLoading(false)
+    }
+  }
+
   async function onSubmit(event: React.FormEvent) {
     event.preventDefault()
     setSubmitError(null)
 
-    if (!form.categoryId || !form.typeId || !form.cityId) {
-      setSubmitError('Please choose a category, listing type and city.')
+    if (!form.categoryId || !form.typeId || !form.countryId || !form.stateId || !form.cityId) {
+      setSubmitError('Please choose a category, listing type, country, state and city.')
       return
     }
 
@@ -280,6 +379,8 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
       space: form.space.trim() || undefined,
       categoryId: Number(form.categoryId),
       typeId: Number(form.typeId),
+      countryId: Number(form.countryId),
+      stateId: Number(form.stateId),
       cityId: Number(form.cityId),
       address: form.address.trim(),
       location: form.location.trim() || undefined,
@@ -397,7 +498,7 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
         </div>
       ) : (
         <div className='glass-subtle flex items-start gap-2.5 rounded-2xl border border-primary/25 bg-primary/6 px-4 py-3 text-xs leading-relaxed text-foreground/85'>
-          <Info className='mt-0.5 size-4 shrink-0 text-primary dark:text-[#a9bcff]' />
+          <Info className='mt-0.5 size-4 shrink-0 text-primary' />
           <span>
             {isEdit ? 'Saving changes sends the listing back to review.' : 'Publishing a new listing uses 1 credit.'}{' '}
             An admin reviews every submission before it appears publicly. You have{' '}
@@ -496,31 +597,63 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
         </div>
       </SectionCard>
 
-      <SectionCard title='Location' description='Where is the property? City drives the public location filters.'>
-        <div className='grid gap-4 sm:grid-cols-2'>
+      <SectionCard title='Location' description='Where is the property? Country, state and city are saved with the listing and drive public location filters.'>
+        <div className='grid gap-4 sm:grid-cols-3'>
+          <div>
+            <FieldLabel htmlFor='prop-country'>Country</FieldLabel>
+            <select
+              id='prop-country'
+              required
+              value={form.countryId}
+              onChange={(event) => handleCountryChange(event.target.value)}
+              className={glassSelect}
+            >
+              <option value=''>Select country</option>
+              {(tree?.countries ?? []).map((country) => (
+                <option key={country.id} value={country.id}>
+                  {country.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <FieldLabel htmlFor='prop-state'>State</FieldLabel>
+            <select
+              id='prop-state'
+              required
+              disabled={!form.countryId}
+              value={form.stateId}
+              onChange={(event) => handleStateChange(event.target.value)}
+              className={glassSelect}
+            >
+              <option value=''>{form.countryId ? 'Select state' : 'Choose a country first'}</option>
+              {formStates.map((state) => (
+                <option key={state.id} value={state.id}>
+                  {state.name}
+                </option>
+              ))}
+            </select>
+          </div>
           <div>
             <FieldLabel htmlFor='prop-city'>City</FieldLabel>
             <select
               id='prop-city'
               required
+              disabled={!form.stateId}
               value={form.cityId}
               onChange={(event) => update('cityId', event.target.value)}
               className={glassSelect}
             >
-              <option value=''>Select city</option>
-              {(tree?.countries ?? []).map((country) =>
-                country.states.map((state) => (
-                  <optgroup key={`${country.id}-${state.id}`} label={`${country.name} — ${state.name}`}>
-                    {state.cities.map((city) => (
-                      <option key={city.id} value={city.id}>
-                        {city.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                ))
-              )}
+              <option value=''>{form.stateId ? 'Select city' : 'Choose a state first'}</option>
+              {formCities.map((city) => (
+                <option key={city.id} value={city.id}>
+                  {city.name}
+                </option>
+              ))}
             </select>
           </div>
+        </div>
+        <div className='mt-4 grid gap-4 sm:grid-cols-2'>
           <div>
             <FieldLabel htmlFor='prop-address'>Street address</FieldLabel>
             <Input
@@ -746,7 +879,10 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
         )}
       </SectionCard>
 
-      <SectionCard title='Gallery' description='Add image URLs, or pick from the bundled sample gallery.'>
+      <SectionCard
+        title='Gallery'
+        description='Upload photos, pick from the media library, or paste an image URL. The first image becomes the cover.'
+      >
         <div className='flex flex-col gap-2 sm:flex-row'>
           <Input
             value={imageInput}
@@ -764,11 +900,35 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
             <Plus className='size-4' />
             Add image
           </Button>
+        </div>
+
+        <div className='mt-3 flex flex-wrap items-center gap-2'>
+          <input
+            ref={fileInputRef}
+            type='file'
+            accept='image/*'
+            multiple
+            className='hidden'
+            onChange={(event) => uploadImages(event.target.files)}
+          />
+          <Button
+            type='button'
+            onClick={() => fileInputRef.current?.click()}
+            disabled={uploading}
+            className='h-10 rounded-xl px-4 font-semibold shadow-md shadow-primary/20'
+          >
+            {uploading ? <Loader2 className='size-4 animate-spin' /> : <Upload className='size-4' />}
+            {uploading ? 'Uploading…' : 'Upload images'}
+          </Button>
+          <Button type='button' variant='outline' onClick={openLibrary} className='h-10 rounded-xl px-4'>
+            <FolderOpen className='size-4' />
+            Media library
+          </Button>
           <Button
             type='button'
             variant='ghost'
             onClick={() => setShowSamples((value) => !value)}
-            className='h-11 rounded-xl'
+            className='h-10 rounded-xl'
             aria-expanded={showSamples}
           >
             <ImagePlus className='size-4' />
@@ -818,7 +978,14 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
           <div className='mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4'>
             {form.images.map((src, index) => (
               <div key={src} className='glass-subtle group relative aspect-[4/3] overflow-hidden rounded-2xl border dark:border-white/10'>
-                <Image src={src} alt={`Listing image ${index + 1}`} fill sizes='200px' className='object-cover' />
+                <Image
+                  src={mediaUrl(src) ?? src}
+                  alt={`Listing image ${index + 1}`}
+                  fill
+                  sizes='200px'
+                  unoptimized={src.startsWith('http')}
+                  className='object-cover'
+                />
                 {index === 0 ? (
                   <span className='absolute top-2 left-2 rounded-full bg-[#0b1020]/70 px-2 py-0.5 text-[0.6rem] font-bold tracking-wider text-white uppercase backdrop-blur'>
                     Cover
@@ -941,6 +1108,72 @@ export function PropertyForm({ propertyId }: { propertyId?: number }) {
           </Button>
         </div>
       </div>
+
+      <Dialog open={libraryOpen} onOpenChange={setLibraryOpen}>
+        <DialogContent className='glass-strong max-w-4xl rounded-3xl'>
+          <DialogHeader>
+            <DialogTitle>Media library</DialogTitle>
+            <DialogDescription>
+              Choose uploaded images to add to this listing. Images already in the gallery are highlighted — click to toggle.
+            </DialogDescription>
+          </DialogHeader>
+
+          {libraryLoading ? (
+            <div className='grid grid-cols-3 gap-2.5 sm:grid-cols-5'>
+              {Array.from({ length: 10 }).map((_, index) => (
+                <Skeleton key={index} className='aspect-[4/3] w-full rounded-xl' />
+              ))}
+            </div>
+          ) : libraryError ? (
+            <div className='rounded-xl border border-rose-500/25 bg-rose-500/8 p-4 text-sm text-rose-700 dark:text-rose-300'>
+              {libraryError}
+            </div>
+          ) : libraryFiles.length === 0 ? (
+            <div className='glass-subtle rounded-2xl border border-dashed px-4 py-10 text-center text-sm text-muted-foreground dark:border-white/10'>
+              No images are in the media library yet. Use “Upload images” to add some.
+            </div>
+          ) : (
+            <div className='grid max-h-[52vh] grid-cols-3 gap-2.5 overflow-y-auto pr-1 sm:grid-cols-5'>
+              {libraryFiles.map((file) => {
+                const url = mediaUrl(file.url) ?? file.url
+                const selected = form.images.includes(url)
+                return (
+                  <button
+                    key={file.id}
+                    type='button'
+                    onClick={() => (selected ? removeImage(url) : addImage(url))}
+                    aria-pressed={selected}
+                    title={`${file.originalName} · ${formatBytes(file.size)}`}
+                    className={cn(
+                      'group relative aspect-[4/3] overflow-hidden rounded-xl ring-2 transition',
+                      selected ? 'ring-primary' : 'ring-transparent hover:ring-primary/40'
+                    )}
+                  >
+                    <Image src={url} alt={file.originalName} fill sizes='180px' unoptimized className='object-cover' />
+                    {selected ? (
+                      <span className='absolute inset-0 flex items-center justify-center bg-primary/45 text-primary-foreground'>
+                        <Check className='size-5' />
+                      </span>
+                    ) : null}
+                    <span className='absolute inset-x-0 bottom-0 truncate bg-gradient-to-t from-black/70 to-transparent px-1.5 pt-4 pb-1 text-left text-[0.62rem] font-medium text-white opacity-0 transition group-hover:opacity-100'>
+                      {file.originalName}
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          )}
+
+          <DialogFooter>
+            <span className='mr-auto self-center text-xs text-muted-foreground'>
+              {form.images.length} image{form.images.length === 1 ? '' : 's'} in this listing
+            </span>
+            <Button type='button' onClick={() => setLibraryOpen(false)} className='rounded-xl'>
+              Done
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </form>
   )
 }

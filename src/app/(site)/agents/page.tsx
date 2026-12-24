@@ -47,7 +47,7 @@ export default async function AgentsPage() {
           <div className='pointer-events-none absolute -top-16 -right-10 size-56 rounded-full bg-primary/20 blur-3xl' />
           <div className='relative flex flex-col items-start justify-between gap-5 md:flex-row md:items-center'>
             <div>
-              <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+              <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
                 Join OakTree
               </span>
               <h2 className='font-heading mt-2 text-2xl font-semibold sm:text-3xl'>Are you a local property expert?</h2>

@@ -13,14 +13,24 @@ export interface ApiMessage {
   message: string
 }
 
-export interface City {
+export interface AuditMeta {
+  createdAt?: string | null
+  updatedAt?: string | null
+  createdBy?: string | null
+  updatedBy?: string | null
+}
+
+export interface City extends AuditMeta {
   id: number
   name: string
   slug: string
   imageUrl?: string | null
+  stateId?: number | null
   stateName?: string | null
   stateAbbreviation?: string | null
+  countryId?: number | null
   countryName?: string | null
+  countryCode?: string | null
   latitude?: number | null
   longitude?: number | null
   propertiesCount: number
@@ -102,8 +112,12 @@ export interface PropertyCard {
   typeId?: number | null
   cityName?: string | null
   citySlug?: string | null
+  stateId?: number | null
   stateName?: string | null
   stateAbbreviation?: string | null
+  countryId?: number | null
+  countryName?: string | null
+  countryCode?: string | null
   address?: string | null
   bedrooms?: number | null
   bathrooms?: number | null
@@ -120,6 +134,114 @@ export interface PropertyCard {
   authorName?: string | null
   authorUsername?: string | null
   authorAvatar?: string | null
+  authorEmail?: string | null
+  createdAt?: string | null
+  updatedAt?: string | null
+  createdBy?: string | null
+  updatedBy?: string | null
+}
+
+export interface AdminPage {
+  id: number
+  slug: string
+  title: string
+  description?: string | null
+  content?: string | null
+  imageUrl?: string | null
+  template: string
+  published: boolean
+  createdAt?: string | null
+  updatedAt?: string | null
+}
+
+export interface PageUpsertPayload {
+  title: string
+  slug?: string
+  description?: string
+  content?: string
+  imageUrl?: string
+  template?: string
+  published?: boolean
+}
+
+export type AdminSettings = Record<string, string>
+
+export interface MediaFolder {
+  id: number
+  name: string
+  slug: string
+  filesCount: number
+  createdAt?: string | null
+}
+
+export interface MediaFile {
+  id: number
+  name: string
+  originalName: string
+  url: string
+  mimeType?: string | null
+  extension?: string | null
+  size: number
+  folderId?: number | null
+  folderName?: string | null
+  createdAt?: string | null
+  updatedAt?: string | null
+}
+
+export interface MediaLibrary {
+  folders: MediaFolder[]
+  files: MediaFile[]
+  totalFiles: number
+  totalFolders: number
+}
+
+export interface ActivityLog {
+  id: number
+  actorId?: number | null
+  actorName?: string | null
+  action: string
+  description?: string | null
+  createdAt?: string | null
+}
+
+export interface SystemInfo {
+  appName: string
+  appVersion: string
+  javaVersion: string
+  osName: string
+  osVersion: string
+  osArch: string
+  processors: number
+  memoryUsedMb: number
+  memoryMaxMb: number
+  uptimeSeconds: number
+  dbProduct: string
+  dbVersion: string
+  serverTime: string
+  apiBaseUrl: string
+  corsOrigins: string
+  jwtExpiryHours: number
+  propertiesCount: number
+  accountsCount: number
+  pagesCount: number
+  mediaFilesCount: number
+  mediaFoldersCount: number
+  mediaStorageMb: number
+}
+
+export interface CacheEntry {
+  name: string
+  entries: number
+}
+
+export interface CacheStats {
+  caches: CacheEntry[]
+  totalEntries: number
+}
+
+export interface Backup {
+  name: string
+  sizeBytes: number
   createdAt?: string | null
 }
 
@@ -174,6 +296,8 @@ export interface PropertyDetail {
   reviews: Review[]
   createdAt?: string | null
   updatedAt?: string | null
+  createdBy?: string | null
+  updatedBy?: string | null
 }
 
 export interface PackagePlan {
@@ -333,6 +457,69 @@ export interface LocationTree {
   countries: CountryNode[]
 }
 
+export interface AdminCountry extends AuditMeta {
+  id: number
+  name: string
+  nationality?: string | null
+  code?: string | null
+  dialCode?: string | null
+  featured: boolean
+  statesCount: number
+  citiesCount: number
+}
+
+export interface AdminState extends AuditMeta {
+  id: number
+  name: string
+  abbreviation?: string | null
+  countryId?: number | null
+  countryName?: string | null
+  countryCode?: string | null
+  citiesCount: number
+  propertiesCount: number
+}
+
+export interface AdminCity extends AuditMeta {
+  id: number
+  name: string
+  slug: string
+  stateId?: number | null
+  stateName?: string | null
+  stateAbbreviation?: string | null
+  countryId?: number | null
+  countryName?: string | null
+  countryCode?: string | null
+  latitude?: number | null
+  longitude?: number | null
+  imageUrl?: string | null
+  featured: boolean
+  propertiesCount: number
+}
+
+export interface CountryPayload {
+  name: string
+  nationality?: string
+  code?: string
+  dialCode?: string
+  featured?: boolean
+}
+
+export interface StatePayload {
+  name: string
+  abbreviation?: string
+  countryId: number
+}
+
+export interface CityPayload {
+  name: string
+  slug?: string
+  stateId: number
+  latitude?: number | null
+  longitude?: number | null
+  imageUrl?: string
+  featured?: boolean
+}
+
 export interface Transaction {
   id: number
   packageName: string
@@ -414,6 +601,8 @@ export interface PropertyPayload {
   space?: string
   categoryId: number
   typeId: number
+  countryId?: number
+  stateId?: number
   cityId: number
   address: string
   location?: string

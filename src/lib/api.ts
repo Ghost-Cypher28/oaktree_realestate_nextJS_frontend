@@ -122,6 +122,13 @@ export async function serverGet<T>(path: string): Promise<T | null> {
   }
 }
 
+export function mediaUrl(url?: string | null): string | null {
+  if (!url) return null
+  if (/^(https?:|data:|blob:)/.test(url)) return url
+  if (url.startsWith('/uploads/')) return `${PUBLIC_API_URL}${url}`
+  return url
+}
+
 export function getApiErrorMessage(error: unknown): string {
   if (error instanceof ApiError) {
     if (error.errors) {

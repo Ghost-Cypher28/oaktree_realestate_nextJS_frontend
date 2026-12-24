@@ -80,7 +80,7 @@ export function Header({ settings }: { settings: SiteSettings | null }) {
                 className={cn(
                   'relative rounded-xl px-3.5 py-2 text-sm font-semibold transition',
                   isActive(link.href)
-                    ? 'bg-primary/10 text-primary dark:bg-primary/20 dark:text-[#b8c9ff]'
+                    ? 'bg-primary/10 text-primary dark:bg-primary/20'
                     : 'text-foreground/75 hover:bg-foreground/5 hover:text-foreground'
                 )}
               >
@@ -133,7 +133,7 @@ export function Header({ settings }: { settings: SiteSettings | null }) {
                   <DropdownMenuLabel className='px-2.5 py-2'>
                     <span className='block truncate text-sm font-semibold'>{user.name}</span>
                     <span className='block truncate text-xs font-normal text-muted-foreground'>{user.email}</span>
-                    <span className='mt-2 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[0.68rem] font-semibold text-primary dark:bg-primary/20 dark:text-[#b8c9ff]'>
+                    <span className='mt-2 inline-flex items-center rounded-full bg-primary/10 px-2 py-0.5 text-[0.68rem] font-semibold text-primary dark:bg-primary/20'>
                       {user.credits} listing {user.credits === 1 ? 'credit' : 'credits'}
                     </span>
                   </DropdownMenuLabel>

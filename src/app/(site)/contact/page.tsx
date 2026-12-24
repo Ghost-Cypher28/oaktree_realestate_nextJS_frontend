@@ -39,7 +39,7 @@ export default async function ContactPage() {
       <div className='mx-auto max-w-7xl px-4 pb-4 sm:px-6 lg:px-8'>
         <div className='grid gap-7 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]'>
           <div className='glass rounded-3xl p-6 sm:p-8'>
-            <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+            <span className='text-[0.7rem] font-bold tracking-[0.18em] text-primary uppercase'>
               Send a message
             </span>
             <h2 className='font-heading mt-2 text-2xl font-semibold'>How can we help?</h2>
@@ -55,7 +55,7 @@ export default async function ContactPage() {
                 const Icon = card.icon
                 const content = (
                   <>
-                    <span className='flex size-11 items-center justify-center rounded-2xl bg-primary/12 text-primary dark:bg-primary/25 dark:text-[#a9bcff]'>
+                    <span className='flex size-11 items-center justify-center rounded-2xl bg-primary/12 text-primary dark:bg-primary/25'>
                       <Icon className='size-5' />
                     </span>
                     <span className='mt-4 block text-[0.68rem] font-bold tracking-wider text-muted-foreground uppercase'>

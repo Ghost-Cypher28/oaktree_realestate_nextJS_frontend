@@ -115,7 +115,7 @@ export default async function NewsPage({ searchParams }: { searchParams: Promise
                 for “<span className='font-semibold text-foreground'>{keyword}</span>”
               </>
             ) : null}
-            <Link href='/news' className='ml-3 font-semibold text-primary underline-offset-4 hover:underline dark:text-[#a9bcff]'>
+            <Link href='/news' className='ml-3 font-semibold text-primary underline-offset-4 hover:underline'>
               Clear filters
             </Link>
           </p>

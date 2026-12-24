@@ -85,7 +85,7 @@ export function PropertyContactCard({
               </AvatarFallback>
             </Avatar>
             <div className='min-w-0'>
-              <p className='text-xs font-bold tracking-[0.16em] text-primary uppercase dark:text-[#a9bcff]'>
+              <p className='text-xs font-bold tracking-[0.16em] text-primary uppercase'>
                 Your listing agent
               </p>
               <h3 className='font-heading mt-1 truncate text-lg font-semibold'>{agent.name}</h3>

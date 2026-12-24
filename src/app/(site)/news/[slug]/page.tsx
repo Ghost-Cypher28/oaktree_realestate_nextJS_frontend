@@ -57,7 +57,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
           <div className='mt-6 flex flex-wrap items-center justify-center gap-2'>
             {post.category ? (
-              <span className='rounded-full bg-primary/12 px-3 py-1 text-[0.68rem] font-bold tracking-wider text-primary uppercase dark:bg-primary/25 dark:text-[#a9bcff]'>
+              <span className='rounded-full bg-primary/12 px-3 py-1 text-[0.68rem] font-bold tracking-wider text-primary uppercase dark:bg-primary/25'>
                 {post.category.name}
               </span>
             ) : null}
@@ -117,7 +117,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
             <div className='mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-foreground/10 pt-6'>
               <Link
                 href='/news'
-                className='inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:gap-3 dark:text-[#a9bcff]'
+                className='inline-flex items-center gap-2 text-sm font-semibold text-primary transition hover:gap-3'
               >
                 <ArrowLeft className='size-4' />
                 Back to all articles
@@ -135,7 +135,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
 
           <aside className='space-y-6 lg:sticky lg:top-24 lg:self-start'>
             <div className='glass rounded-3xl p-6'>
-              <p className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>Written by</p>
+              <p className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase'>Written by</p>
               <div className='mt-4 flex items-center gap-3'>
                 <Avatar className='size-14 ring-2 ring-white/70 dark:ring-white/10'>
                   {post.authorAvatar ? <AvatarImage src={post.authorAvatar} alt={post.authorName ?? ''} /> : null}
@@ -154,7 +154,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ slu
             </div>
 
             <div className='glass rounded-3xl p-6'>
-              <p className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase dark:text-[#a9bcff]'>
+              <p className='text-[0.68rem] font-bold tracking-[0.18em] text-primary uppercase'>
                 The OakTree letter
               </p>
               <h3 className='font-heading mt-2 text-xl font-semibold'>Fresh listings in your inbox</h3>
