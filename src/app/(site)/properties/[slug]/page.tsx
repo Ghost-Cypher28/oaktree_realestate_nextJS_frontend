@@ -55,7 +55,9 @@ export default async function PropertyDetailPage({ params }: Props) {
     'United States'
 
   const mapQuery = property.latitude && property.longitude ? `${property.latitude},${property.longitude}` : property.address || location
-  const mapSrc = property.mapEmbed || `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`
+  // const mapSrc = property.mapEmbed || `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`
+  const mapSrc = property.mapEmbed || `https://maps.app.goo.gl/ub6ETq3JYgj1mrPHA`
+
 
   const specs = [
     { icon: BedDouble, label: 'Bedrooms', value: property.bedrooms ? `${property.bedrooms} beds` : '—' },

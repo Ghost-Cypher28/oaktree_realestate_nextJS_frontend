@@ -26,23 +26,32 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: {
+    icon: [
+      {
+        url: '/favicon.ico',
+        type: 'image/x-icon',
+        sizes: 'any'
+      }
+    ]
+  },
   title: {
     default: 'OakTree Estates — Find a place that feels like home',
-    template: '%s | OakTree Estates'
+    template: '%s | OakTree Real Estates'
   },
   description:
     'Browse curated homes for sale and rent, connect with trusted local agents and close with confidence. The modern OakTree Estates real-estate experience.',
   keywords: ['real estate', 'homes for sale', 'homes for rent', 'property listings', 'agents', 'OakTree Estates'],
   openGraph: {
-    title: 'OakTree Estates — Find a place that feels like home',
+    title: 'OakTree Real Estates — Find a place that feels like home',
     description:
       'Browse curated homes for sale and rent, connect with trusted local agents and close with confidence.',
     type: 'website',
-    siteName: 'OakTree Estates'
+    siteName: 'OakTree Real Estates'
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'OakTree Estates',
+    title: 'OakTree Real Estates',
     description: 'Curated homes, trusted agents and a beautifully simple property search.'
   }
 }

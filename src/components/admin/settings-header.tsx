@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 
-import { SettingsNav } from '@/components/admin/settings-nav'
+// import { SettingsNav } from '@/components/admin/settings-nav'
 import { PageHeader } from '@/components/dashboard/ui'
 import { Button } from '@/components/ui/button'
 import {
@@ -59,7 +59,7 @@ export function SettingsHeader({
           </div>
         }
       />
-      <SettingsNav />
+      {/* <SettingsNav /> */}
     </>
   )
 }

@@ -11,9 +11,9 @@ export function NotFoundView() {
       </div>
       <div className='mx-auto max-w-2xl px-4 text-center sm:px-6'>
         <div className='glass-strong rounded-[2rem] px-6 py-12 sm:px-12'>
-          <span className='font-heading block text-7xl font-bold tracking-tight sm:text-8xl'>
-            <span className='text-gradient'>404</span>
-          </span>
+          <h1 className="text-primary text-5xl sm:text-6xl lg:text-7xl font-bold mb-4 tracking-tight">
+            404 
+          </h1>
           <h1 className='font-heading mt-4 text-2xl font-semibold sm:text-3xl'>This door does not open</h1>
           <p className='mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base'>
             The page you are looking for may have been moved, unlisted or never existed. Let&apos;s get you back to

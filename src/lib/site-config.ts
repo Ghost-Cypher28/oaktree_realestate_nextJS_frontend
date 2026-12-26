@@ -9,19 +9,19 @@ export const NAV_LINKS = [
 ] as const
 
 export const FALLBACK_SETTINGS: SiteSettings = {
-  siteName: 'OakTree Estates',
+  siteName: 'OakTree Real Estates',
   tagline: 'Trusted real estate, reimagined',
   siteDescription:
     'Browse curated homes for sale and rent, connect with local experts, and close with confidence.',
   primaryColor: '#137E0E',
-  copyright: '© 2026 OakTree Estates. All rights reserved.',
-  address: 'Collins Street West, Victoria 8007, Australia.',
-  hotline: '+1 246-345-0695',
-  email: 'hello@oaktreeestate.com',
-  workingHours: 'Mon – Sat: 9:00 AM – 6:00 PM',
-  facebook: 'https://facebook.com',
+  copyright: '© 2026 OakTree Real Estates. All rights reserved.',
+  address: 'Plot 180, Luanshya Road Lusaka, Zambia',
+  hotline: '+260 9535 91531',
+  email: 'info@oaktreeestate.net',
+  workingHours: 'Mon – Fri: 8:00 AM – 5:00 PM',
+  facebook: 'https://web.facebook.com/oaktreezambia/?_rdc=1&_rdr',
   twitter: 'https://twitter.com',
-  instagram: 'https://instagram.com',
+  instagram: 'https://www.instagram.com/oaktreerealestatezambia/?hl=en',
   linkedin: 'https://linkedin.com',
   youtube: 'https://youtube.com',
   heroEyebrow: 'Trusted real estate, reimagined',

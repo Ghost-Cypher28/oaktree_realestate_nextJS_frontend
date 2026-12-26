@@ -486,53 +486,12 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <div className='shrink-0 border-t border-white/50 p-3 dark:border-white/10'>
-        {collapsed && !mobile ? (
-          <div className='flex flex-col items-center gap-1.5'>
-            <Link
-              href='/account/settings'
-              title={user.name}
-              className='flex size-9 items-center justify-center overflow-hidden rounded-full bg-primary text-xs font-bold text-primary-foreground'
-            >
-              {avatarSrc ? (
-                <Image src={avatarSrc} alt={user.name} width={36} height={36} className='size-9 object-cover' />
-              ) : (
-                initials(user.name)
-              )}
-            </Link>
-            <button
-              type='button'
-              onClick={handleSignOut}
-              title='Sign out'
-              aria-label='Sign out'
-              className='flex size-9 items-center justify-center rounded-xl text-rose-500 transition hover:bg-rose-500/10'
-            >
-              <LogOut className='size-4.5' />
-            </button>
-          </div>
-        ) : (
-          <div className='flex items-center gap-3 rounded-2xl border border-white/60 bg-white/55 p-2.5 dark:border-white/10 dark:bg-white/5'>
-            <Link href='/account/settings' className='relative size-9 shrink-0 overflow-hidden rounded-full bg-primary text-primary-foreground'>
-              {avatarSrc ? (
-                <Image src={avatarSrc} alt={user.name} width={36} height={36} className='size-9 object-cover' />
-              ) : (
-                <span className='flex size-full items-center justify-center text-xs font-bold'>{initials(user.name)}</span>
-              )}
-            </Link>
-            <div className='min-w-0 flex-1'>
-              <p className='truncate text-sm font-semibold'>{user.name}</p>
-              <p className='truncate text-[0.7rem] text-muted-foreground'>{roleLabel}</p>
-            </div>
-            <button
-              type='button'
-              onClick={handleSignOut}
-              title='Sign out'
-              aria-label='Sign out'
-              className='flex size-8 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition hover:bg-rose-500/10 hover:text-rose-500'
-            >
-              <LogOut className='size-4' />
-            </button>
-          </div>
-        )}
+  
+
+        {/* Transparent footer */}
+        <p className='mt-2 text-center text-[0.6rem] leading-tight text-muted-foreground/80 bg-white/5 backdrop-blur-sm rounded-lg py-1'>
+          Oaktree Real Estate &middot; BackOffice &middot; &copy; {new Date().getFullYear()}
+        </p>
       </div>
     </div>
   )

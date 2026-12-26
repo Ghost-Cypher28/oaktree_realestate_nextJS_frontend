@@ -188,7 +188,7 @@ export function Header({
               ) : null}
             </Link>
 
-            {loading ? (
+            {/* {loading ? (
               <div className={cn('size-10 animate-pulse rounded-xl', isHome ? 'bg-white/20' : 'bg-foreground/10')} />
             ) : user ? (
               <DropdownMenu>
@@ -258,9 +258,9 @@ export function Header({
                 variant='ghost'
                 className={cn('hidden h-10 rounded-xl px-4 font-semibold sm:inline-flex', isHome && 'text-white hover:bg-white/15 hover:text-white')}
               >
-                <Link href='/login'>Sign in</Link>
+                <Link href='/login'>Sign in</Link> 
               </Button>
-            )}
+            )} */}
 
             <Button asChild className='hidden h-10 rounded-xl px-4 font-semibold shadow-lg shadow-primary/25 sm:inline-flex'>
               <Link href='/properties'>
@@ -328,7 +328,7 @@ export function Header({
                     Find a home
                   </Link>
                 </DropdownMenuItem>
-                {user ? (
+                {/* {user ? (
                   <>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem asChild>
@@ -370,7 +370,7 @@ export function Header({
                       </Link>
                     </DropdownMenuItem>
                   </>
-                )}
+                )} */}
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
