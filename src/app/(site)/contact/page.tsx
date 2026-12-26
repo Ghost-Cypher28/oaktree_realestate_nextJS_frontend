@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
-import { Clock, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Clock, Mail, MapPin, Phone } from 'lucide-react'
 
 import { ContactForm } from '@/components/shared/contact-form'
 import { PageHero } from '@/components/shared/page-hero'
 import { serverGet } from '@/lib/api'
-import { FALLBACK_SETTINGS } from '@/lib/site-config'
+import { CONTACT_MAP_EMBED, CONTACT_MAP_URL, FALLBACK_SETTINGS } from '@/lib/site-config'
 import type { SiteSettings } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
@@ -21,13 +21,11 @@ export default async function ContactPage() {
   const cards = [
     { icon: Phone, label: 'Call our team', value: s.hotline, href: `tel:${s.hotline}` },
     { icon: Mail, label: 'Email us anytime', value: s.email, href: `mailto:${s.email}` },
-    { icon: MapPin, label: 'Visit our office', value: s.address },
+    { icon: MapPin, label: 'Visit our office', value: s.address, href: CONTACT_MAP_URL, external: true },
     { icon: Clock, label: 'Office hours', value: s.workingHours }
   ]
 
-  const mapSrc =
-    s.mapEmbed ||
-    'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3846.4027987704185!2d28.275590899999997!3d-15.408796299999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1940f498a24a0cf7%3A0xdb6ba94156594ea6!2s180%20Luanshya%20Rd%2C%20Lusaka%2010101!5e0!3m2!1sen!2szm!4v1798280193189!5m2!1sen!2szm'
+  const mapSrc = s.mapEmbed || CONTACT_MAP_EMBED
 
   return (
     <>
@@ -71,6 +69,8 @@ export default async function ContactPage() {
                   <a
                     key={card.label}
                     href={card.href}
+                    target={card.external ? '_blank' : undefined}
+                    rel={card.external ? 'noreferrer' : undefined}
                     className='glass glass-hover block rounded-3xl p-5 transition'
                   >
                     {content}
@@ -93,6 +93,18 @@ export default async function ContactPage() {
                   referrerPolicy='strict-origin-when-cross-origin'
                   className='absolute inset-0 size-full border-0'
                 />
+              </div>
+              <div className='flex items-center justify-between gap-3 px-3 pt-3 pb-1'>
+                <p className='text-xs font-semibold text-muted-foreground'>Our office on Google Maps</p>
+                <a
+                  href={CONTACT_MAP_URL}
+                  target='_blank'
+                  rel='noreferrer'
+                  className='inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-primary transition hover:text-primary/80'
+                >
+                  Open in Google Maps
+                  <ArrowUpRight className='size-3.5' />
+                </a>
               </div>
             </div>
           </div>

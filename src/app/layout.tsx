@@ -26,15 +26,6 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL ?? 'http://localhost:3000'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: {
-    icon: [
-      {
-        url: '/favicon.ico',
-        type: 'image/x-icon',
-        sizes: 'any'
-      }
-    ]
-  },
   title: {
     default: 'OakTree Estates — Find a place that feels like home',
     template: '%s | OakTree Real Estates'
